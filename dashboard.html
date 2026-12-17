@@ -1,0 +1,1542 @@
+<!doctype html>
+<html lang="ms">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CodeQuest | The Coding Adventure</title>
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <style>
+      .nav-cat {
+        font-size: 0.72rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--muted, #94a3b8);
+        padding: 12px 12px 4px;
+        margin-top: 4px;
+      }
+      .nav button.locked {
+        opacity: 0.48;
+        cursor: not-allowed;
+      }
+      .nav button.done::after {
+        content: "✓";
+        margin-left: auto;
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: #22c55e;
+      }
+      .nav button[data-page="learn"].done::after {
+        content: none;
+      }
+      .nav button.locked::after {
+        content: "🔒";
+        margin-left: auto;
+        font-size: 0.78rem;
+      }
+      .mission-btn-locked {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+      dialog#manualDialog {
+        max-width: 680px;
+        width: calc(100% - 32px);
+        border: 1px solid rgba(148, 163, 184, 0.25);
+        border-radius: 16px;
+        background: #0f172a;
+        color: #f8fafc;
+        padding: 24px;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      }
+      dialog#manualDialog::backdrop {
+        background: rgba(2, 6, 23, 0.72);
+        backdrop-filter: blur(4px);
+      }
+      .manual-step {
+        background: rgba(30, 41, 59, 0.7);
+        border: 1px solid rgba(148, 163, 184, 0.16);
+        border-radius: 10px;
+        padding: 12px 14px;
+        margin-bottom: 10px;
+      }
+      .manual-step h4 {
+        margin: 0 0 6px;
+        font-size: 0.95rem;
+        color: #38bdf8;
+      }
+      .manual-step p,
+      .manual-step ul {
+        margin: 0;
+        font-size: 0.86rem;
+        line-height: 1.5;
+        color: #cbd5e1;
+      }
+      .manual-step ul {
+        padding-left: 18px;
+        margin-top: 4px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <header class="top">
+      <div class="brand">⚡ CODE<span>QUEST</span></div>
+      <div class="stats">
+        <button
+          type="button"
+          class="btn secondary"
+          onclick="document.getElementById('manualDialog').showModal()"
+          style="padding: 6px 11px; font-size: 0.82rem"
+        >
+          📖 Manual Pengguna
+        </button>
+        <a
+          class="btn secondary"
+          href="index.html"
+          style="padding: 6px 11px; font-size: 0.82rem"
+          >Profil Guru</a
+        >
+        <span class="stat">⭐ <b id="xp">0</b> XP</span>
+        <span class="stat">🏅 <b id="badges">0</b>/4</span>
+      </div>
+    </header>
+    <div class="layout">
+      <aside>
+        <nav class="nav">
+          <button class="active" data-page="home">
+            <span>🏠</span> Pangkalan Utama
+          </button>
+
+          <div class="nav-cat">1. Set Induksi</div>
+          <button data-page="learn">
+            <span>📑</span> Nota &amp; Video
+            <span
+              class="badge"
+              id="learnBadge"
+              style="display: none; margin-left: auto"
+              >✓</span
+            >
+          </button>
+
+          <div class="nav-cat">2. Misi (Linear)</div>
+          <button data-page="sequence">
+            <span class="num">01</span> Misi Jujukan
+          </button>
+          <button data-page="control">
+            <span class="num">02</span> Master Struktur
+          </button>
+          <button data-page="challenge">
+            <span class="num">03</span> Coding Challenge
+          </button>
+          <button data-page="debug">
+            <span class="num">04</span> Debugging Mission
+          </button>
+
+          <div class="nav-cat">3. Quiz</div>
+          <button data-page="quiz"><span>🎯</span> Kuiz Akhir</button>
+
+          <div class="nav-cat">4. Rumusan</div>
+          <button data-page="summary">
+            <span>🏆</span> Rumusan &amp; Ganjaran
+          </button>
+
+          <div class="nav-cat">5. Lembaran Kerja</div>
+          <button data-page="lembaran"><span>📝</span> Lembaran Kerja</button>
+        </nav>
+      </aside>
+      <main>
+        <section class="page active" id="home">
+          <div class="hero">
+            <div class="eyebrow">ASAS SAINS KOMPUTER · TINGKATAN 2</div>
+            <h1>THE CODING <span class="gradient">ADVENTURE</span></h1>
+            <p>
+              Selamat datang, pengatur cara! Selesaikan empat misi untuk
+              menguasai struktur kawalan, membina atur cara Python dan membaiki
+              ralat seperti seorang debugger profesional.
+            </p>
+            <div class="callout">
+              <b>🎯 Objektif pembelajaran:</b> Mengenal pasti empat struktur
+              kawalan, menerangkan fungsinya, membina atur cara, menganalisis
+              sekurang-kurangnya tiga ralat dan membaiki kod sehingga
+              menghasilkan output yang dikehendaki.
+            </div>
+            <button class="btn btn-start" onclick="showPage('learn')">
+              Mula Belajar: Slaid Nota →
+            </button>
+          </div>
+          <div class="card prep-banner">
+            <h2>📍 Peta Misi</h2>
+            <div class="grid">
+              <div class="card mission">
+                <div class="icon">🔢</div>
+                <div>
+                  <div class="tag">MISSION 01</div>
+                  <h3>The Sequence Mission</h3>
+                  <p class="muted small">
+                    Susun arahan dengan betul seperti menyediakan secawan teh.
+                  </p>
+                  <button class="secondary" onclick="showPage('sequence')">
+                    Masuk misi
+                  </button>
+                </div>
+              </div>
+              <div class="card mission">
+                <div class="icon">🧠</div>
+                <div>
+                  <div class="tag">MISSION 02</div>
+                  <h3>Control Master</h3>
+                  <p class="muted small">
+                    Kenali empat struktur kawalan dalam Python.
+                  </p>
+                  <button class="secondary" onclick="showPage('control')">
+                    Masuk misi
+                  </button>
+                </div>
+              </div>
+              <div class="card mission mission">
+                <div class="icon">⌨️</div>
+                <div>
+                  <div class="tag">MISSION 03</div>
+                  <h3>Coding Challenge</h3>
+                  <p class="muted small">Bina sistem keputusan peperiksaan.</p>
+                  <button class="secondary" onclick="showPage('challenge')">
+                    Masuk misi
+                  </button>
+                </div>
+              </div>
+              <div class="card mission">
+                <div class="icon">🛠️</div>
+                <div>
+                  <div class="tag">MISSION 04</div>
+                  <h3>Debugging Mission</h3>
+                  <p class="muted small">
+                    Cari sekurang-kurangnya tiga ralat dan baikinya.
+                  </p>
+                  <button class="secondary" onclick="showPage('debug')">
+                    Masuk misi
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="page" id="learn">
+          <div class="eyebrow">
+            MODUL PERSEDIAAN · STANDARD 3.2.1 &amp; 3.2.2
+          </div>
+          <h2>📑 Slaid Nota Pengajaran</h2>
+          <p class="muted">
+            Teliti slaid nota bagi setiap bahagian pengajaran di bawah terlebih
+            dahulu sebelum memulakan bahagian tugasan (Misi 01 hingga Misi 04).
+          </p>
+
+          <div class="card" style="margin-top: 16px">
+            <div class="row" style="justify-content: space-between">
+              <div>
+                <div class="tag" id="slideActiveTag">BAHAGIAN 1 · 3.2.1</div>
+                <h3 style="margin-top: 4px" id="slideActiveTitle">
+                  Struktur Kawalan Jujukan
+                </h3>
+              </div>
+              <span class="badge"
+                >Bahagian dilihat: <span id="viewedSlidesCount">1</span>/4</span
+              >
+            </div>
+
+            <div class="slide-layout">
+              <div>
+                <div class="slide-stage" id="slideStage"></div>
+                <div class="slide-controls" id="slideControls">
+                  <div class="row">
+                    <button
+                      type="button"
+                      class="secondary"
+                      id="prevSlideBtn"
+                      onclick="stepSlide(-1)"
+                    >
+                      ◀ Slaid Sebelum
+                    </button>
+                    <button
+                      type="button"
+                      id="nextSlideBtn"
+                      onclick="stepSlide(1)"
+                    >
+                      Slaid Seterusnya ▶
+                    </button>
+                  </div>
+                  <span class="small muted" id="slideStepLabel"
+                    >Slaid 1 / 1</span
+                  >
+                </div>
+              </div>
+              <div class="slide-list" id="slideSectionList"></div>
+            </div>
+          </div>
+
+          <div class="card ready-box">
+            <label class="ready-check">
+              <input
+                type="checkbox"
+                id="learnReady"
+                onchange="toggleLearnReady()"
+              />
+              <span
+                >Saya telah membaca slaid nota dan bersedia untuk tugasan.</span
+              >
+            </label>
+            <div class="row">
+              <button
+                type="button"
+                class="secondary"
+                onclick="showPage('home')"
+              >
+                ← Pangkalan Utama
+              </button>
+              <button type="button" onclick="finishLearn()">
+                Terus ke Bahagian Tugasan (Misi 01) →
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="page" id="sequence">
+          <div class="eyebrow">MISSION 01 · SET INDUKSI</div>
+          <h2>🔢 The Sequence Mission</h2>
+          <p class="muted">
+            Komputer melaksanakan arahan mengikut susunan. Bolehkah anda
+            menyusun langkah membancuh teh dengan betul?
+          </p>
+          <div class="card">
+            <h3>☕ Cabaran: Bancuh Secawan Teh</h3>
+            <p class="small muted">
+              Seret dan lepas (<em>drag &amp; drop</em>) langkah-langkah di
+              bawah mengikut susunan yang betul dari 1 hingga 6.
+            </p>
+            <div class="sortlist" id="teaList"></div>
+            <div class="row" style="margin-top: 15px">
+              <button onclick="checkTea()">Semak susunan</button
+              ><button class="secondary" onclick="resetTea()">Reset</button>
+            </div>
+            <div id="teaFeedback" class="feedback"></div>
+          </div>
+          <div class="callout">
+            <b>Fikirkan:</b> Apakah yang akan berlaku jika kita menuangkan air
+            sebelum menyediakan cawan? Mengapakah susunan arahan penting dalam
+            atur cara?
+          </div>
+          <button
+            onclick="
+              complete('sequence', 100);
+              showPage('control');
+            "
+          >
+            Selesai & ke Misi 02 →
+          </button>
+        </section>
+
+        <section class="page" id="control">
+          <div class="eyebrow">MISSION 02 · LANGKAH 1 & 2</div>
+          <h2>🧠 Control Master</h2>
+          <p class="muted">
+            Terokai empat jenis struktur kawalan. Pilih kad untuk membaca nota
+            dan contoh kod.
+          </p>
+          <div class="tabs">
+            <button class="active" onclick="tab('t1', this)">Jujukan</button
+            ><button onclick="tab('t2', this)">Pilihan</button
+            ><button onclick="tab('t3', this)">Pilihan Bersarang</button
+            ><button onclick="tab('t4', this)">Ulangan</button>
+          </div>
+          <div id="t1" class="tabcontent active card">
+            <span class="badge">SEQUENCE</span>
+            <h3>1. Struktur Kawalan Jujukan</h3>
+            <p>
+              Arahan dilaksanakan satu demi satu mengikut urutan yang telah
+              ditetapkan.
+            </p>
+            <div class="code">
+              harga1 = 5 harga2 = 10 jumlah = harga1 + harga2 print("Jumlah
+              harga ialah RM", jumlah)
+            </div>
+            <p class="small muted">
+              Contoh: Mengira jumlah harga dua barang. Output: Jumlah harga
+              ialah RM 15.
+            </p>
+          </div>
+          <div id="t2" class="tabcontent card">
+            <span class="badge">SELECTION</span>
+            <h3>2. Struktur Kawalan Pilihan</h3>
+            <p>
+              Arahan dilaksanakan berdasarkan syarat atau keadaan tertentu.
+              Python menggunakan if, else atau if-elif-else.
+            </p>
+            <div class="code">
+              markah = 75 if markah >= 50: print("Lulus") else: print("Gagal")
+            </div>
+            <p class="small muted">
+              Jika markah 50 dan ke atas, paparkan Lulus. Jika kurang daripada
+              50, paparkan Gagal.
+            </p>
+          </div>
+          <div id="t3" class="tabcontent card">
+            <span class="badge">NESTED SELECTION</span>
+            <h3>3. Struktur Kawalan Pilihan Bersarang</h3>
+            <p>
+              Struktur pilihan yang mengandungi satu lagi struktur pilihan di
+              dalamnya.
+            </p>
+            <div class="code">
+              markah = 85 if markah >= 50: if markah >= 80: print("Lulus dengan
+              cemerlang") else: print("Lulus") else: print("Gagal")
+            </div>
+            <p class="small muted">
+              Komputer menyemak syarat lulus dahulu, kemudian menyemak sama ada
+              markah mencapai 80.
+            </p>
+          </div>
+          <div id="t4" class="tabcontent card">
+            <span class="badge">REPETITION</span>
+            <h3>4. Struktur Kawalan Ulangan</h3>
+            <p>
+              Arahan dilaksanakan berulang kali selagi syarat dipenuhi atau
+              mengikut bilangan ulangan yang ditetapkan.
+            </p>
+            <div class="code">for nombor in range(1, 6): print(nombor)</div>
+            <p class="small muted">
+              Arahan print() dilaksanakan lima kali untuk memaparkan nombor 1
+              hingga 5. Kata kunci: for dan while.
+            </p>
+          </div>
+          <h3 style="margin-top: 25px">🔍 Uji Kefahaman: Padankan situasi</h3>
+          <div class="card">
+            <p>1. Mengira jumlah harga dua barang.</p>
+            <select id="m1">
+              <option value="">Pilih struktur</option>
+              <option>Jujukan</option>
+              <option>Pilihan</option>
+              <option>Pilihan bersarang</option>
+              <option>Ulangan</option>
+            </select>
+            <p>2. Menentukan lulus atau gagal.</p>
+            <select id="m2">
+              <option value="">Pilih struktur</option>
+              <option>Jujukan</option>
+              <option>Pilihan</option>
+              <option>Pilihan bersarang</option>
+              <option>Ulangan</option>
+            </select>
+            <p>
+              3. Menentukan cemerlang, lulus atau gagal dengan semakan
+              bertingkat.
+            </p>
+            <select id="m3">
+              <option value="">Pilih struktur</option>
+              <option>Jujukan</option>
+              <option>Pilihan</option>
+              <option>Pilihan bersarang</option>
+              <option>Ulangan</option>
+            </select>
+            <p>4. Memaparkan nombor 1 hingga 10 secara automatik.</p>
+            <select id="m4">
+              <option value="">Pilih struktur</option>
+              <option>Jujukan</option>
+              <option>Pilihan</option>
+              <option>Pilihan bersarang</option>
+              <option>Ulangan</option>
+            </select>
+            <button onclick="checkMatch()">Semak jawapan</button>
+            <div id="matchFeedback" class="feedback"></div>
+          </div>
+          <button
+            onclick="
+              complete('control', 100);
+              showPage('challenge');
+            "
+          >
+            Selesai & ke Misi 03 →
+          </button>
+        </section>
+
+        <section class="page" id="challenge">
+          <div class="eyebrow">MISSION 03 · LANGKAH 3</div>
+          <h2>⌨️ Coding Challenge</h2>
+          <p class="muted">
+            Bina atur cara Sistem Penentuan Keputusan Peperiksaan berdasarkan
+            situasi yang diberikan.
+          </p>
+          <div class="card">
+            <h3>📋 Misi anda</h3>
+            <p>
+              Atur cara perlu meminta nama dan markah pelajar, kemudian
+              menentukan keputusan:
+            </p>
+            <ul>
+              <li>80 hingga 100: Lulus dengan Cemerlang</li>
+              <li>50 hingga 79: Lulus</li>
+              <li>0 hingga 49: Gagal</li>
+            </ul>
+            <p class="small muted">
+              Gunakan input(), int(), if dan pilihan bersarang. Kod rujukan
+              disediakan selepas anda mencuba.
+            </p>
+          </div>
+          <div class="grid">
+            <div class="card">
+              <label
+                >Nama pelajar<br /><input
+                  id="student"
+                  value="Aiman"
+                  style="
+                    width: 100%;
+                    padding: 10px;
+                    border-radius: 9px;
+                    background: #0b1428;
+                    border: 1px solid #52618b;
+                    color: white;
+                    margin-top: 6px;
+                  "
+              /></label>
+            </div>
+            <div class="card">
+              <label
+                >Markah peperiksaan<br /><input
+                  id="mark"
+                  type="number"
+                  min="0"
+                  max="100"
+                  value="85"
+                  style="
+                    width: 100%;
+                    padding: 10px;
+                    border-radius: 9px;
+                    background: #0b1428;
+                    border: 1px solid #52618b;
+                    color: white;
+                    margin-top: 6px;
+                  "
+              /></label>
+            </div>
+          </div>
+          <button onclick="runExam()">▶ Jalankan simulasi</button>
+          <div id="examOutput" class="code" style="margin-top: 14px">
+            Output akan dipaparkan di sini...
+          </div>
+          <div class="card" style="margin-top: 15px">
+            <h3>🧩 Kod rujukan Python</h3>
+            <button class="secondary" onclick="toggleCode()">
+              Lihat / sembunyikan kod
+            </button>
+            <div id="refCode" style="display: none">
+              <pre class="code">
+                nama = input("Masukkan nama pelajar: ")
+                markah = int(input("Masukkan markah peperiksaan: "))
+
+                if markah >= 50:
+                    if markah >= 80:
+                        keputusan = "Lulus dengan Cemerlang"
+                    else:
+                        keputusan = "Lulus"
+                else:
+                    keputusan = "Gagal"
+
+                print("\\nNama pelajar:", nama)
+                print("Keputusan:", keputusan)
+              </pre>
+            </div>
+          </div>
+          <div class="callout">
+            <b>Cabaran tambahan:</b> Cuba markah 90, 65 dan 35. Adakah output
+            yang dipaparkan menepati kehendak masalah?
+          </div>
+          <button
+            onclick="
+              complete('challenge', 100);
+              showPage('debug');
+            "
+          >
+            Selesai & ke Misi 04 →
+          </button>
+        </section>
+
+        <section class="page" id="debug">
+          <div class="eyebrow">MISSION 04 · LANGKAH 4</div>
+          <h2>🛠️ Debugging Mission</h2>
+          <p class="muted">
+            Satu program peperiksaan mempunyai tiga ralat. Kenal pasti lokasi,
+            jenis dan puncanya. Kemudian pilih pembaikan yang betul.
+          </p>
+          <div class="card">
+            <h3>💻 Kod yang perlu dibaiki</h3>
+            <pre class="code">
+              # Program Menentukan Keputusan Peperiksaan
+              nama = input("Masukkan nama pelajar: ")
+              markah = int(input("Masukkan markah: "))
+
+              if markah > 50
+                  print("Nama pelajar:", name)
+                  print("Keputusan: Lulus")
+              else:
+                  print("Nama pelajar:", nama)
+                  print("Keputusan: Gagal")
+            </pre>
+            <p class="small muted">
+              Petunjuk: Perhatikan tanda baca, nama pemboleh ubah dan syarat
+              markah.
+            </p>
+          </div>
+          <div class="card">
+            <h3>🔎 Bahagian A: Kenal pasti tiga ralat</h3>
+            <div class="tasklist">
+              <div class="task">
+                <b>Ralat 1</b
+                ><select id="err1">
+                  <option value="">Pilih jenis ralat</option>
+                  <option value="syntax">Sintaks</option>
+                  <option value="runtime">Masa larian</option>
+                  <option value="logic">Logik</option>
+                </select>
+              </div>
+              <div class="task">
+                <b>Ralat 2</b
+                ><select id="err2">
+                  <option value="">Pilih jenis ralat</option>
+                  <option value="syntax">Sintaks</option>
+                  <option value="runtime">Masa larian</option>
+                  <option value="logic">Logik</option>
+                </select>
+              </div>
+              <div class="task">
+                <b>Ralat 3</b
+                ><select id="err3">
+                  <option value="">Pilih jenis ralat</option>
+                  <option value="syntax">Sintaks</option>
+                  <option value="runtime">Masa larian</option>
+                  <option value="logic">Logik</option>
+                </select>
+              </div>
+            </div>
+            <button style="margin-top: 13px" onclick="checkErrors()">
+              Semak jenis ralat
+            </button>
+            <div id="errFeedback" class="feedback"></div>
+          </div>
+          <div class="card">
+            <h3>🔧 Bahagian B: Pilih pembaikan yang tepat</h3>
+            <p>
+              1. Apakah yang perlu ditambah selepas
+              <code>if markah &gt; 50</code>?
+            </p>
+            <select id="fix1">
+              <option value="">Pilih pembaikan</option>
+              <option value="colon">Tanda titik bertindih (:)</option>
+              <option value="comma">Tanda koma (,)</option>
+              <option value="semi">Titik koma (;)</option>
+            </select>
+            <p>
+              2. Apakah pemboleh ubah yang betul untuk menggantikan
+              <code>name</code>?
+            </p>
+            <select id="fix2">
+              <option value="">Pilih pembaikan</option>
+              <option value="nama">nama</option>
+              <option value="markah">markah</option>
+              <option value="pelajar">pelajar</option>
+            </select>
+            <p>
+              3. Operator manakah yang sesuai supaya markah 50 dikira lulus?
+            </p>
+            <select id="fix3">
+              <option value="">Pilih pembaikan</option>
+              <option value="ge">&gt;=</option>
+              <option value="gt">&gt;</option>
+              <option value="lt">&lt;</option>
+            </select>
+            <button onclick="checkFixes()">Semak pembaikan</button>
+            <div id="fixFeedback" class="feedback"></div>
+          </div>
+          <div class="card">
+            <h3>🧪 Bahagian C: Uji semula program</h3>
+            <p class="small muted">
+              Jalankan tiga set input selepas pembaikan.
+            </p>
+            <div class="row">
+              <button class="secondary" onclick="testDebug('Aiman', 80)">
+                Aiman · 80</button
+              ><button class="secondary" onclick="testDebug('Sara', 50)">
+                Sara · 50</button
+              ><button class="secondary" onclick="testDebug('Amir', 40)">
+                Amir · 40
+              </button>
+            </div>
+            <div id="debugTest" class="code" style="margin-top: 12px">
+              Pilih satu set ujian.
+            </div>
+          </div>
+          <button
+            onclick="
+              complete('debug', 100);
+              showPage('quiz');
+            "
+          >
+            Selesai & ke Kuiz Akhir →
+          </button>
+        </section>
+
+        <section class="page" id="quiz">
+          <div class="eyebrow">FINAL CHECKPOINT</div>
+          <h2>🎯 Kuiz Akhir CodeQuest</h2>
+          <p class="muted">Jawab lima soalan untuk menguji kefahaman anda.</p>
+          <div class="card" id="quizCard">
+            <div id="qProgress" class="tag">SOALAN 1 / 5</div>
+            <h3 id="question"></h3>
+            <div id="answers"></div>
+            <div id="qFeedback" class="feedback"></div>
+            <button
+              id="nextQ"
+              onclick="nextQuestion()"
+              style="display: none; margin-top: 12px"
+            >
+              Soalan seterusnya →
+            </button>
+          </div>
+          <div id="quizResult" class="card" style="display: none"></div>
+        </section>
+
+        <section class="page" id="lembaran">
+          <div class="eyebrow">LEMBARAN KERJA</div>
+          ...
+        </section>
+
+        <section class="page" id="summary">
+          <div class="hero">
+            <div class="eyebrow">MISSION REPORT</div>
+            <h1>QUEST<br /><span class="gradient">COMPLETED!</span></h1>
+            <p>
+              Syabas, pengatur cara! Anda telah sampai ke penghujung
+              pengembaraan CodeQuest.
+            </p>
+            <div class="chips">
+              <span class="chip">⭐ <b id="finalXP">0</b> XP dikumpul</span
+              ><span class="chip"
+                >🏅 <b id="finalBadges">0</b> lencana diperoleh</span
+              >
+            </div>
+          </div>
+          <h2>📚 Rumusan Pembelajaran</h2>
+          <div class="grid">
+            <div class="card">
+              <h3>Empat struktur kawalan</h3>
+              <p class="small">
+                Jujukan – arahan mengikut urutan.<br />Pilihan – keputusan
+                berdasarkan syarat.<br />Pilihan bersarang – pilihan di dalam
+                pilihan.<br />Ulangan – arahan berulang kali.
+              </p>
+            </div>
+            <div class="card">
+              <h3>Tiga jenis ralat</h3>
+              <p class="small">
+                Sintaks – kesalahan peraturan penulisan kod.<br />Masa larian –
+                ralat ketika program dijalankan.<br />Logik – program berjalan
+                tetapi output salah.
+              </p>
+            </div>
+          </div>
+          <div class="card">
+            <h3>💭 Refleksi kendiri</h3>
+            <p>1. Apakah struktur kawalan yang paling mudah anda fahami?</p>
+            <textarea placeholder="Tulis refleksi anda..."></textarea>
+            <p>
+              2. Mengapakah pengujian semula perlu dilakukan selepas membaiki
+              ralat?
+            </p>
+            <textarea placeholder="Tulis refleksi anda..."></textarea>
+          </div>
+          <div class="callout">
+            <b>Kesimpulan:</b> Struktur kawalan membantu komputer melaksanakan
+            arahan dengan teratur, membuat keputusan dan mengulangi arahan.
+            Pengatur cara perlu mengesan, menganalisis dan membaiki ralat supaya
+            atur cara berfungsi dengan tepat.
+          </div>
+          <div class="row" style="gap: 10px; flex-wrap: wrap">
+            <button onclick="finishSummary()">
+              Teruskan ke Lembaran Kerja →
+            </button>
+            <button onclick="window.print()" class="secondary">
+              🖨️ Cetak rumusan
+            </button>
+            <button onclick="resetAll()" class="secondary">
+              ↻ Mula semula
+            </button>
+          </div>
+        </section>
+        <footer>
+          CODEQUEST · BBM Interaktif ASK Tingkatan 2 · Standard Pembelajaran
+          3.2.1 dan 3.2.2<br />Direka untuk menyokong aktiviti PdPc dan bukan
+          menggantikan latihan amali menggunakan Python IDLE.
+        </footer>
+      </main>
+    </div>
+    <script>
+      const completed = new Set();
+      let xp = 0;
+      const labels = {
+        sequence: "The Sequence Mission",
+        control: "Control Master",
+        challenge: "Coding Challenge",
+        debug: "Debugging Mission",
+        lembaran: "Lembaran Kerja",
+      };
+      const LINEAR_ORDER = [
+        "learn",
+        "sequence",
+        "control",
+        "challenge",
+        "debug",
+        "quiz",
+        "summary",
+        "lembaran",
+      ];
+      const MISSION_IDS = new Set([
+        "sequence",
+        "control",
+        "challenge",
+        "debug",
+      ]);
+      function isStepDone(id) {
+        if (id === "learn") {
+          return (
+            document.getElementById("learnReady").checked ||
+            completed.has("learn")
+          );
+        }
+        return completed.has(id);
+      }
+      function isUnlocked(id) {
+        if (id === "home") return true;
+        const idx = LINEAR_ORDER.indexOf(id);
+        if (idx <= 0) return true;
+        return isStepDone(LINEAR_ORDER[idx - 1]);
+      }
+      function updateLinearNav() {
+        document.querySelectorAll(".nav button[data-page]").forEach((btn) => {
+          const page = btn.dataset.page;
+          if (page === "home") return;
+          const unlocked = isUnlocked(page);
+          const done = isStepDone(page);
+          btn.disabled = !unlocked;
+          btn.classList.toggle("locked", !unlocked);
+          btn.classList.toggle("done", done);
+        });
+        document
+          .querySelectorAll("#home .card.mission button")
+          .forEach((btn) => {
+            const match = (btn.getAttribute("onclick") || "").match(
+              /showPage\('(\w+)'\)/,
+            );
+            if (!match) return;
+            const page = match[1];
+            const unlocked = isUnlocked(page);
+            btn.disabled = !unlocked;
+            btn.classList.toggle("mission-btn-locked", !unlocked);
+            btn.textContent = unlocked
+              ? "Masuk misi"
+              : "🔒 Selesaikan misi sebelum ini";
+          });
+      }
+      function showPage(id) {
+        if (id !== "home" && !isUnlocked(id)) {
+          return;
+        }
+        document
+          .querySelectorAll(".page")
+          .forEach((p) => p.classList.toggle("active", p.id === id));
+        document
+          .querySelectorAll(".nav button")
+          .forEach((b) => b.classList.toggle("active", b.dataset.page === id));
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        if (id === "summary") {
+          document.getElementById("finalXP").textContent = xp;
+          const missionCount = [...completed].filter((c) =>
+            MISSION_IDS.has(c),
+          ).length;
+          document.getElementById("finalBadges").textContent = missionCount;
+        }
+      }
+      document
+        .querySelectorAll(".nav button")
+        .forEach((b) =>
+          b.addEventListener("click", () => showPage(b.dataset.page)),
+        );
+      function complete(id, points) {
+        if (!completed.has(id)) {
+          completed.add(id);
+          xp += points;
+          const xpEl = document.getElementById("xp");
+          if (xpEl) xpEl.textContent = xp;
+          const missionCount = [...completed].filter((c) =>
+            MISSION_IDS.has(c),
+          ).length;
+          const badgesEl = document.getElementById("badges");
+          if (badgesEl) badgesEl.textContent = missionCount;
+          const progressEl = document.getElementById("progress");
+          if (progressEl)
+            progressEl.style.width = (missionCount / 4) * 100 + "%";
+          const progressTextEl = document.getElementById("progressText");
+          if (progressTextEl) {
+            progressTextEl.textContent =
+              missionCount + " daripada 4 misi selesai";
+          }
+          updateLinearNav();
+        }
+      }
+      const tea = [
+        "Sediakan cawan.",
+        "Masukkan serbuk teh ke dalam cawan.",
+        "Tuangkan air panas.",
+        "Masukkan gula.",
+        "Kacau sehingga sebati.",
+        "Teh sedia diminum.",
+      ];
+      const tea2 = [
+        "Sediakan cawan.",
+        "Masukkan serbuk teh ke dalam cawan.",
+        "Masukkan gula.",
+        "Tuangkan air panas.",
+        "Kacau sehingga sebati.",
+        "Teh sedia diminum.",
+      ];
+      const shuffled = [3, 5, 1, 0, 4, 2];
+      let teaOrder = [...shuffled],
+        dragIdx = null,
+        touchTargetIdx = null;
+
+      function moveTeaItem(from, to) {
+        if (
+          from === null ||
+          to === null ||
+          from === to ||
+          to < 0 ||
+          to >= teaOrder.length
+        )
+          return;
+        const [moved] = teaOrder.splice(from, 1);
+        teaOrder.splice(to, 0, moved);
+        renderTea();
+      }
+
+      function renderTea() {
+        const list = document.getElementById("teaList");
+        list.innerHTML = teaOrder
+          .map(
+            (n, i) => `
+                <div class="sortitem" draggable="true" data-idx="${i}">
+                    <span class="drag-handle" aria-hidden="true">⋮⋮</span>
+                    <span class="step-num">${i + 1}</span>
+                    <span>☕ ${tea[n]}</span>
+                    <div class="move-btns">
+                        <button type="button" onclick="moveTeaItem(${i}, ${i - 1})" ${i === 0 ? "disabled" : ""} aria-label="Naikkan langkah">↑</button>
+                        <button type="button" onclick="moveTeaItem(${i}, ${i + 1})" ${i === teaOrder.length - 1 ? "disabled" : ""} aria-label="Turunkan langkah">↓</button>
+                    </div>
+                </div>`,
+          )
+          .join("");
+
+        list.querySelectorAll(".sortitem").forEach((item) => {
+          const idx = Number(item.dataset.idx);
+          item.addEventListener("dragstart", (e) => {
+            dragIdx = idx;
+            item.classList.add("dragging");
+            e.dataTransfer.effectAllowed = "move";
+            e.dataTransfer.setData("text/plain", String(idx));
+          });
+          item.addEventListener("dragover", (e) => {
+            e.preventDefault();
+            e.dataTransfer.dropEffect = "move";
+            if (dragIdx !== null && dragIdx !== idx)
+              item.classList.add("drag-over");
+          });
+          item.addEventListener("dragleave", () =>
+            item.classList.remove("drag-over"),
+          );
+          item.addEventListener("drop", (e) => {
+            e.preventDefault();
+            item.classList.remove("drag-over");
+            const from =
+              dragIdx !== null
+                ? dragIdx
+                : Number(e.dataTransfer.getData("text/plain"));
+            dragIdx = null;
+            moveTeaItem(from, idx);
+          });
+          item.addEventListener("dragend", () => {
+            dragIdx = null;
+            list
+              .querySelectorAll(".sortitem")
+              .forEach((el) => el.classList.remove("dragging", "drag-over"));
+          });
+          item.addEventListener(
+            "touchstart",
+            (e) => {
+              if (e.target.closest("button")) return;
+              dragIdx = idx;
+              touchTargetIdx = idx;
+              item.classList.add("dragging");
+            },
+            { passive: true },
+          );
+          item.addEventListener(
+            "touchmove",
+            (e) => {
+              if (dragIdx === null) return;
+              e.preventDefault();
+              const t = e.touches[0];
+              const over = document
+                .elementFromPoint(t.clientX, t.clientY)
+                ?.closest(".sortitem");
+              list
+                .querySelectorAll(".sortitem")
+                .forEach((el) => el.classList.remove("drag-over"));
+              if (over && Number(over.dataset.idx) !== dragIdx) {
+                over.classList.add("drag-over");
+                touchTargetIdx = Number(over.dataset.idx);
+              }
+            },
+            { passive: false },
+          );
+          item.addEventListener("touchend", () => {
+            if (dragIdx === null) return;
+            const from = dragIdx,
+              to = touchTargetIdx;
+            dragIdx = null;
+            touchTargetIdx = null;
+            list
+              .querySelectorAll(".sortitem")
+              .forEach((el) => el.classList.remove("dragging", "drag-over"));
+            moveTeaItem(from, to);
+          });
+        });
+      }
+
+      function checkTea() {
+        const currentSteps = teaOrder.map((i) => tea[i]);
+        const matches = (target) =>
+          target.length === currentSteps.length &&
+          target.every((step, i) => currentSteps[i] === step);
+        const ok = matches(tea) || matches(tea2);
+        feedback(
+          "teaFeedback",
+          ok
+            ? "Hebat! Susunan arahan anda tepat. Anda memahami struktur jujukan. +100 XP"
+            : "Belum tepat. Seret langkah supaya bermula dengan menyediakan cawan dahulu, kemudian masukkan serbuk teh.",
+          ok ? "good" : "bad",
+        );
+        if (ok) complete("sequence", 100);
+      }
+
+      function resetTea() {
+        teaOrder = [...shuffled];
+        renderTea();
+        document.getElementById("teaFeedback").className = "feedback";
+      }
+      function tab(id, btn) {
+        const scope = btn.closest(".page");
+        scope
+          .querySelectorAll(".tabcontent")
+          .forEach((x) => x.classList.remove("active"));
+        document.getElementById(id).classList.add("active");
+        scope
+          .querySelectorAll(".tabs button")
+          .forEach((x) => x.classList.remove("active"));
+        btn.classList.add("active");
+      }
+      /*
+       * KONFIGURASI SLAID NOTA SETIAP BAHAGIAN PENGAJARAN
+       * Anda boleh memasukkan slaid anda dengan mengisi salah satu pilihan di bawah untuk setiap bahagian:
+       * 1) embedUrl: pautan embed Google Slides / Canva / PowerPoint / fail PDF tempatan (cth: 'slides/bahagian1.pdf')
+       * 2) images: senarai fail gambar slaid (cth: ['slides/b1-1.png', 'slides/b1-2.png'])
+       * Jika kedua-duanya kosong, slaid teks lalai (slides) akan dipaparkan.
+       */
+      const slideSections = [
+        {
+          tag: "BAHAGIAN 1 · 3.2.1",
+          title: "Struktur Kawalan Jujukan",
+          embedUrl: "",
+          images: [],
+          slides: [
+            {
+              head: "BAHAGIAN 1 · SLAID 1 / 2",
+              title: "Apa itu Struktur Kawalan Jujukan?",
+              visual:
+                'harga1 = 5\nharga2 = 10\njumlah = harga1 + harga2\nprint("Jumlah:", jumlah)  # Output: 15',
+              caption:
+                "Arahan dilaksanakan satu demi satu mengikut urutan dari atas ke bawah. (Gantikan dengan slaid anda melalui embedUrl atau images).",
+            },
+            {
+              head: "BAHAGIAN 1 · SLAID 2 / 2",
+              title: "Contoh Aplikasi Harian",
+              visual:
+                "1. Sediakan cawan\n2. Masukkan serbuk teh\n3. Tuangkan air panas\n4. Kacau sehingga sebati",
+              caption:
+                "Susunan langkah yang betul memastikan output program tepat seperti yang dikehendaki.",
+            },
+          ],
+        },
+        {
+          tag: "BAHAGIAN 2 · 3.2.1",
+          title: "Struktur Pilihan & Pilihan Bersarang",
+          embedUrl: "",
+          images: [],
+          slides: [
+            {
+              head: "BAHAGIAN 2 · SLAID 1 / 2",
+              title: "Struktur Pilihan (if / else)",
+              visual:
+                'markah = 75\nif markah >= 50:\n    print("Lulus")\nelse:\n    print("Gagal")',
+              caption:
+                "Digunakan untuk membuat keputusan berdasarkan syarat benar atau palsu. (Gantikan dengan slaid anda melalui embedUrl atau images).",
+            },
+            {
+              head: "BAHAGIAN 2 · SLAID 2 / 2",
+              title: "Pilihan Bersarang (Nested Selection)",
+              visual:
+                'if markah >= 50:\n    if markah >= 80:\n        print("Lulus dengan Cemerlang")\n    else:\n        print("Lulus")',
+              caption:
+                "Struktur if di dalam blok if yang lain memerlukan jarak indentasi 4 ruang.",
+            },
+          ],
+        },
+        {
+          tag: "BAHAGIAN 3 · 3.2.1",
+          title: "Struktur Kawalan Ulangan",
+          embedUrl: "",
+          images: [],
+          slides: [
+            {
+              head: "BAHAGIAN 3 · SLAID 1 / 2",
+              title: "Gelung for (Bilangan Ulangan Diketahui)",
+              visual:
+                "for nombor in range(1, 6):\n    print(nombor)\n# Memaparkan nombor 1 hingga 5",
+              caption:
+                "Mengulang blok arahan mengikut bilangan yang ditetapkan tanpa menulis kod berulang kali. (Gantikan dengan slaid anda melalui embedUrl atau images).",
+            },
+            {
+              head: "BAHAGIAN 3 · SLAID 2 / 2",
+              title: "Gelung while (Berdasarkan Syarat)",
+              visual:
+                'kira = 1\nwhile kira <= 3:\n    print("Cubaan", kira)\n    kira += 1',
+              caption:
+                "Gelung while terus berulang selagi syarat bernilai benar (True).",
+            },
+          ],
+        },
+        {
+          tag: "BAHAGIAN 4 · 3.2.2",
+          title: "Jenis Ralat & Penyahpepijatan",
+          embedUrl: "",
+          images: [],
+          slides: [
+            {
+              head: "BAHAGIAN 4 · SLAID 1 / 2",
+              title: "Tiga Jenis Ralat Python",
+              visual:
+                '1. Ralat Sintaks    -> Tertinggal tanda ":" atau salah ejaan\n2. Ralat Masa Larian -> Pemboleh ubah tidak ditakrifkan (NameError)\n3. Ralat Logik       -> Program berjalan tetapi output salah (> vs >=)',
+              caption:
+                "Kenal pasti jenis ralat sebelum membaikinya. (Gantikan dengan slaid anda melalui embedUrl atau images).",
+            },
+            {
+              head: "BAHAGIAN 4 · SLAID 2 / 2",
+              title: "Langkah Mengesan & Menguji Semula",
+              visual:
+                "Baca ralat -> Semak baris kod -> Baiki -> Uji nilai sempadan (80, 50, 40)",
+              caption:
+                "Selepas membaiki ralat, uji semula dengan beberapa set input untuk memastikan output tepat.",
+            },
+          ],
+        },
+      ];
+      let curSection = 0,
+        curSlide = 0;
+      const viewedSections = new Set([0]);
+
+      function renderSlideSectionList() {
+        document.getElementById("slideSectionList").innerHTML = slideSections
+          .map((sec, i) => {
+            const isViewed = viewedSections.has(i);
+            const countText = sec.embedUrl
+              ? "Slaid PDF / Embed"
+              : sec.images.length
+                ? sec.images.length + " slaid"
+                : sec.slides.length + " slaid";
+            return `<button type="button" class="slide-item ${i === curSection ? "active" : ""} ${isViewed ? "viewed" : ""}" onclick="selectSlideSection(${i})">
+                    <div class="slide-meta"><span>${sec.tag}</span><span>${isViewed ? "✓ Dibuka" : countText}</span></div>
+                    <strong>${sec.title}</strong>
+                </button>`;
+          })
+          .join("");
+        document.getElementById("viewedSlidesCount").textContent =
+          viewedSections.size;
+      }
+
+      function renderSlideDeck() {
+        const sec = slideSections[curSection];
+        const stage = document.getElementById("slideStage");
+        const controls = document.getElementById("slideControls");
+        document.getElementById("slideActiveTag").textContent = sec.tag;
+        document.getElementById("slideActiveTitle").textContent = sec.title;
+
+        if (sec.embedUrl) {
+          stage.classList.add("has-embed");
+          stage.innerHTML = `<iframe src="${sec.embedUrl}" title="${sec.title}" allowfullscreen></iframe>`;
+          controls.style.display = "none";
+        } else if (sec.images.length) {
+          stage.classList.remove("has-embed");
+          const total = sec.images.length;
+          curSlide = Math.max(0, Math.min(total - 1, curSlide));
+          stage.innerHTML = `<img src="${sec.images[curSlide]}" alt="${sec.title} - Slaid ${curSlide + 1}">`;
+          controls.style.display = "flex";
+          document.getElementById("slideStepLabel").textContent =
+            `Slaid ${curSlide + 1} / ${total}`;
+          document.getElementById("prevSlideBtn").disabled = curSlide === 0;
+          document.getElementById("nextSlideBtn").disabled =
+            curSlide === total - 1;
+        } else {
+          stage.classList.remove("has-embed");
+          const total = sec.slides.length;
+          curSlide = Math.max(0, Math.min(total - 1, curSlide));
+          const s = sec.slides[curSlide];
+          stage.innerHTML = `
+                    <div class="slide-head"><span>${s.head}</span><span>${curSlide + 1} / ${total}</span></div>
+                    <div class="slide-body">
+                        <div class="slide-title">${s.title}</div>
+                        <div class="slide-visual">${s.visual}</div>
+                    </div>
+                    <div class="slide-caption">${s.caption}</div>`;
+          controls.style.display = "flex";
+          document.getElementById("slideStepLabel").textContent =
+            `Slaid ${curSlide + 1} / ${total}`;
+          document.getElementById("prevSlideBtn").disabled = curSlide === 0;
+          document.getElementById("nextSlideBtn").disabled =
+            curSlide === total - 1;
+        }
+        renderSlideSectionList();
+      }
+
+      function selectSlideSection(i) {
+        curSection = i;
+        curSlide = 0;
+        viewedSections.add(i);
+        renderSlideDeck();
+      }
+
+      function stepSlide(dir) {
+        const sec = slideSections[curSection];
+        const total = sec.images.length || sec.slides.length;
+        curSlide = Math.max(0, Math.min(total - 1, curSlide + dir));
+        renderSlideDeck();
+      }
+
+      function toggleLearnReady() {
+        const checked = document.getElementById("learnReady").checked;
+        document.getElementById("learnBadge").style.display = checked
+          ? "inline-block"
+          : "none";
+        if (checked) {
+          completed.add("learn");
+        } else {
+          completed.delete("learn");
+        }
+        updateLinearNav();
+      }
+
+      function finishSummary() {
+        complete("summary", 0);
+        showPage("lembaran");
+      }
+
+      function finishLearn() {
+        document.getElementById("learnReady").checked = true;
+        toggleLearnReady();
+        showPage("sequence");
+      }
+      function feedback(id, msg, cls) {
+        let e = document.getElementById(id);
+        e.textContent = msg;
+        e.className = "feedback show " + cls;
+      }
+      function checkMatch() {
+        let ans = ["Jujukan", "Pilihan", "Pilihan bersarang", "Ulangan"];
+        let score = 0;
+        ans.forEach((a, i) => {
+          if (document.getElementById("m" + (i + 1)).value === a) score++;
+        });
+        feedback(
+          "matchFeedback",
+          `Anda mendapat ${score}/4 jawapan yang betul. ${score === 4 ? "Cemerlang!" : "Rujuk semula nota dan cuba lagi."}`,
+          score === 4 ? "good" : "bad",
+        );
+        if (score === 4) complete("control", 100);
+      }
+      function runExam() {
+        let n = document.getElementById("student").value.trim();
+        let m = Number(document.getElementById("mark").value);
+        if (!n || !Number.isInteger(m) || m < 0 || m > 100) {
+          document.getElementById("examOutput").textContent =
+            "Sila masukkan nama dan markah antara 0 hingga 100.";
+          return;
+        }
+        let result =
+          m >= 80 ? "Lulus dengan Cemerlang" : m >= 50 ? "Lulus" : "Gagal";
+        document.getElementById("examOutput").textContent =
+          `Masukkan nama pelajar: ${n}\nMasukkan markah peperiksaan: ${m}\n\nNama pelajar: ${n}\nKeputusan: ${result}`;
+      }
+      function toggleCode() {
+        let e = document.getElementById("refCode");
+        e.style.display = e.style.display === "none" ? "block" : "none";
+      }
+      function checkErrors() {
+        let a = ["syntax", "runtime", "logic"];
+        let s = a.filter(
+          (x, i) => document.getElementById("err" + (i + 1)).value === x,
+        ).length;
+        feedback(
+          "errFeedback",
+          `${s}/3 jenis ralat dikenal pasti dengan betul. Rujukan: tanda : tiada = sintaks; name tidak ditakrifkan = masa larian; operator > sepatutnya >= = logik.`,
+          s === 3 ? "good" : "bad",
+        );
+      }
+      function checkFixes() {
+        let a = ["colon", "nama", "ge"];
+        let s = a.filter(
+          (x, i) => document.getElementById("fix" + (i + 1)).value === x,
+        ).length;
+        feedback(
+          "fixFeedback",
+          `${s}/3 pembaikan tepat. Jawapan: tambah :, tukar name kepada nama dan gunakan >= supaya markah 50 dikira lulus.`,
+          s === 3 ? "good" : "bad",
+        );
+        if (s === 3) complete("debug", 100);
+      }
+      function testDebug(n, m) {
+        let r = m >= 50 ? "Lulus" : "Gagal";
+        document.getElementById("debugTest").textContent =
+          `Input nama: ${n}\nInput markah: ${m}\nOutput dijangka: ${r}\nOutput selepas pembaikan: ${r}\nStatus: ${r === "Lulus" && m === 50 ? "Sempadan markah diuji dengan betul" : "Ujian selesai"}`;
+      }
+      const questions = [
+        [
+          "Arahan yang dilaksanakan satu demi satu mengikut urutan menggunakan struktur...",
+          ["Pilihan", "Jujukan", "Ulangan", "Pilihan bersarang"],
+          1,
+          "Jujukan melaksanakan arahan mengikut urutan.",
+        ],
+        [
+          "Struktur pilihan dalam Python menggunakan kata kunci...",
+          ["for dan while", "print dan input", "if dan else", "range dan int"],
+          2,
+          "if dan else digunakan untuk membuat keputusan berdasarkan syarat.",
+        ],
+        [
+          "Pilihan bersarang bermaksud...",
+          [
+            "Arahan diulang lima kali",
+            "Pilihan mengandungi pilihan lain",
+            "Arahan tanpa syarat",
+            "Program berhenti",
+          ],
+          1,
+          "Pilihan bersarang ialah struktur pilihan di dalam struktur pilihan yang lain.",
+        ],
+        [
+          "Program berjalan tetapi menghasilkan output yang salah. Ini ialah...",
+          ["Ralat sintaks", "Ralat masa larian", "Ralat logik", "Tiada ralat"],
+          2,
+          "Ralat logik menyebabkan program boleh berjalan tetapi hasilnya tidak tepat.",
+        ],
+        [
+          "Mengapakah kod perlu diuji semula selepas dibaiki?",
+          [
+            "Untuk menambah baris kod",
+            "Untuk memastikan program berfungsi dengan betul",
+            "Untuk menukar nama fail",
+            "Untuk memadam output",
+          ],
+          1,
+          "Pengujian semula memastikan ralat telah dibaiki dan output menepati kehendak.",
+        ],
+      ];
+      let qi = 0,
+        score = 0,
+        answered = false;
+      function renderQ() {
+        answered = false;
+        let q = questions[qi];
+        document.getElementById("qProgress").textContent =
+          `SOALAN ${qi + 1} / 5`;
+        document.getElementById("question").textContent = q[0];
+        document.getElementById("answers").innerHTML = q[1]
+          .map(
+            (a, i) =>
+              `<button class="option" onclick="answerQ(${i})">${String.fromCharCode(65 + i)}. ${a}</button>`,
+          )
+          .join("");
+        document.getElementById("qFeedback").className = "feedback";
+        document.getElementById("nextQ").style.display = "none";
+      }
+      function answerQ(i) {
+        if (answered) return;
+        answered = true;
+        let q = questions[qi],
+          ok = i === q[2];
+        if (ok) score++;
+        document.querySelectorAll("#answers button").forEach((b, j) => {
+          b.disabled = true;
+          if (j === q[2]) b.style.borderColor = "#65e6a5";
+          if (j === i && !ok) b.style.borderColor = "#ff83b7";
+        });
+        feedback(
+          "qFeedback",
+          (ok ? "Betul! " : "Belum tepat. ") + q[3],
+          ok ? "good" : "bad",
+        );
+        document.getElementById("nextQ").style.display = "inline-block";
+        document.getElementById("nextQ").textContent =
+          qi === 4 ? "Lihat keputusan →" : "Soalan seterusnya →";
+      }
+      function nextQuestion() {
+        if (qi < 4) {
+          qi++;
+          renderQ();
+        } else {
+          document.getElementById("quizCard").style.display = "none";
+          let e = document.getElementById("quizResult");
+          e.style.display = "block";
+          e.innerHTML = `<h3>Keputusan Kuiz: ${score}/5</h3><p>${score >= 4 ? "Hebat! Anda menguasai asas struktur kod arahan." : "Teruskan ulang kaji nota dan cuba lagi."}</p><button onclick="if(!window.quizAwarded){xp+=score*20;window.quizAwarded=true;document.getElementById('xp').textContent=xp}showPage('summary')">Lihat rumusan & ganjaran</button>`;
+          complete("quiz", score * 20);
+        }
+      }
+      function resetAll() {
+        completed.clear();
+        xp = 0;
+        qi = 0;
+        score = 0;
+        window.quizAwarded = false;
+        viewedSections.clear();
+        viewedSections.add(0);
+        curSection = 0;
+        curSlide = 0;
+        document.getElementById("learnReady").checked = false;
+        toggleLearnReady();
+        document.getElementById("xp").textContent = "0";
+        document.getElementById("badges").textContent = "0";
+        document.getElementById("progress").style.width = "0%";
+        document.getElementById("progressText").textContent =
+          "0 daripada 4 misi selesai";
+        document.getElementById("quizCard").style.display = "block";
+        document.getElementById("quizResult").style.display = "none";
+        renderSlideDeck();
+        renderQ();
+        resetTea();
+        updateLinearNav();
+        showPage("home");
+      }
+      renderSlideDeck();
+      renderTea();
+      renderQ();
+      updateLinearNav();
+    </script>
+    <dialog
+      id="manualDialog"
+      onclick="if (event.target === this) this.close();"
+    >
+      <div
+        class="row"
+        style="
+          justify-content: space-between;
+          align-items: center;
+          margin-bottom: 14px;
+        "
+      >
+        <div>
+          <div class="eyebrow">PANDUAN DASHBOARD</div>
+          <h2 style="margin: 4px 0 0">📖 Manual Pengguna CodeQuest</h2>
+        </div>
+        <button
+          type="button"
+          class="secondary"
+          onclick="document.getElementById('manualDialog').close()"
+          style="padding: 6px 12px"
+        >
+          ✕ Tutup
+        </button>
+      </div>
+
+      <div class="manual-step">
+        <h4>🧭 Gambaran Umum &amp; Bar Atas</h4>
+        <p>
+          Dashboard ini berjalan secara <b>linear (satu demi satu)</b>. Bahagian
+          yang masih terkunci (<b>🔒</b>) akan terbuka secara automatik apabila
+          bahagian sebelumnya diselesaikan (<b>✓</b>).
+        </p>
+        <ul>
+          <li>
+            <b>⭐ XP</b>: Mata pengalaman terkumpul daripada misi &amp; kuiz.
+          </li>
+          <li>
+            <b>🏅 Lencana (/4)</b>: Bilangan misi (01–04) yang telah selesai.
+          </li>
+          <li><b>Profil Guru</b>: Kembali ke halaman profil guru.</li>
+        </ul>
+      </div>
+
+      <div class="manual-step">
+        <h4>1. Set Induksi (Nota &amp; Video)</h4>
+        <p>
+          Teliti slaid nota pengajaran menggunakan butang <b>Slaid Sebelum</b> /
+          <b>Slaid Seterusnya</b>. Setelah selesai, tandakan kotak semak
+          kesediaan di bahagian bawah untuk membuka kunci <b>Misi 01</b>.
+        </p>
+      </div>
+
+      <div class="manual-step">
+        <h4>2. Misi (Berjalan Secara Linear)</h4>
+        <ul>
+          <li>
+            <b>01 Misi Jujukan</b>: Susun langkah penyediaan teh mengikut urutan
+            yang betul.
+          </li>
+          <li>
+            <b>02 Master Struktur</b>: Padankan 4 struktur kawalan dengan
+            penerangan yang tepat.
+          </li>
+          <li>
+            <b>03 Coding Challenge</b>: Bina dan semak atur cara Python sistem
+            keputusan peperiksaan.
+          </li>
+          <li>
+            <b>04 Debugging Mission</b>: Kesan dan baiki sekurang-kurangnya 3
+            ralat dalam kod.
+          </li>
+        </ul>
+      </div>
+
+      <div class="manual-step">
+        <h4>3. Quiz (Kuiz Akhir)</h4>
+        <p>
+          Jawab 5 soalan aneka pilihan untuk menguji kefahaman keseluruhan.
+          Markah kuiz akan menambah XP dan membuka bahagian <b>Rumusan</b>.
+        </p>
+      </div>
+
+      <div class="manual-step">
+        <h4>4. Rumusan &amp; 5. Lembaran Kerja</h4>
+        <p>
+          Di halaman <b>Rumusan</b>, semak ringkasan pembelajaran, isi refleksi
+          kendiri, cetak rumusan jika perlu, dan klik
+          <b>Teruskan ke Lembaran Kerja →</b> untuk membuka bahagian akhir
+          <b>Lembaran Kerja</b>. Gunakan butang <b>↻ Mula semula</b> untuk
+          menetapkan semula semua kemajuan.
+        </p>
+      </div>
+    </dialog>
+  </body>
+</html>
