@@ -130,6 +130,58 @@
           background: rgba(2, 6, 23, 0.65);
           z-index: 55;
         }
+        main {
+          padding: 14px 12px 32px !important;
+          min-width: 0;
+        }
+        .hero {
+          padding: 18px 14px !important;
+        }
+        .hero h1 {
+          font-size: 1.65rem !important;
+          line-height: 1.2;
+        }
+        .card {
+          padding: 14px !important;
+        }
+        .grid,
+        .slide-layout {
+          grid-template-columns: 1fr !important;
+          gap: 12px !important;
+        }
+        .row,
+        .slide-controls,
+        .chips {
+          flex-wrap: wrap;
+          gap: 8px;
+        }
+        .slide-controls .row {
+          width: 100%;
+          justify-content: space-between;
+        }
+        .ready-box {
+          flex-direction: column;
+          align-items: stretch !important;
+          gap: 12px;
+        }
+        .ready-box .row {
+          width: 100%;
+          justify-content: stretch;
+        }
+        .ready-box button {
+          width: 100%;
+        }
+        textarea,
+        input,
+        select,
+        pre,
+        code {
+          max-width: 100%;
+          box-sizing: border-box;
+        }
+        pre {
+          overflow-x: auto;
+        }
       }
     </style>
   </head>
