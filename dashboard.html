@@ -167,7 +167,11 @@
         <span class="stat">🏅 <b id="badges">0</b>/4</span>
       </div>
     </header>
-    <div class="nav-backdrop" id="navBackdrop" onclick="toggleMobileNav(false)"></div>
+    <div
+      class="nav-backdrop"
+      id="navBackdrop"
+      onclick="toggleMobileNav(false)"
+    ></div>
     <div class="layout">
       <aside>
         <nav class="nav">
@@ -917,7 +921,9 @@
         const backdrop = document.getElementById("navBackdrop");
         if (!aside || !backdrop) return;
         const open =
-          typeof force === "boolean" ? force : !aside.classList.contains("open");
+          typeof force === "boolean"
+            ? force
+            : !aside.classList.contains("open");
         aside.classList.toggle("open", open);
         backdrop.classList.toggle("open", open);
       }
