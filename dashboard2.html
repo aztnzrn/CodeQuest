@@ -327,6 +327,25 @@
       #stationModalCard main {
         padding: 0 !important;
       }
+      #debug .card {
+        margin-top: 14px;
+      }
+      #debug .tasklist {
+        display: grid;
+        gap: 10px;
+        margin-top: 10px;
+      }
+      #debug .task {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      #debug .task select {
+        flex: 1;
+        min-width: 180px;
+      }
     </style>
   </head>
 
@@ -352,6 +371,14 @@
           style="padding: 6px 11px; font-size: 0.82rem"
         >
           📖 Manual Pengguna
+        </button>
+        <button
+          type="button"
+          class="btn secondary"
+          onclick="openPanel('lembaran')"
+          style="padding: 6px 11px; font-size: 0.82rem"
+        >
+          📝 Lembaran Kerja
         </button>
         <a
           class="btn secondary"
@@ -643,7 +670,7 @@
                 <div id="teaFeedback" class="feedback"></div>
               </div>
               <div class="callout">
-                <b>Fikirkan:</b> Apakah yang akan berlaku jika kita menuangkan
+                <b>💡Fikirkan:</b> Apakah yang akan berlaku jika kita menuangkan
                 air sebelum menyediakan cawan? Mengapakah susunan arahan penting
                 dalam atur cara?
               </div>
@@ -770,8 +797,14 @@
                   <option>Pilihan bersarang</option>
                   <option>Ulangan</option>
                 </select>
-                <button onclick="checkMatch()">Semak jawapan</button>
+                <div class="row" style="margin-top: 15px">
+                  <button onclick="checkMatch()">Semak jawapan</button>
+                </div>
                 <div id="matchFeedback" class="feedback"></div>
+              </div>
+              <div class="callout">
+                <b>💡Fikirkan:</b> Bolehkah satu atur cara menggabungkan
+                keempat-empat struktur kawalan ini serentak?
               </div>
               <button
                 onclick="
@@ -894,18 +927,17 @@
               </p>
               <div class="card">
                 <h3>💻 Kod yang perlu dibaiki</h3>
-                <pre class="code">
-              # Program Menentukan Keputusan Peperiksaan
-              nama = input("Masukkan nama pelajar: ")
-              markah = int(input("Masukkan markah: "))
+                <pre class="code" style="margin: 10px 0">
+# Program Menentukan Keputusan Peperiksaan
+nama = input("Masukkan nama pelajar: ")
+markah = int(input("Masukkan markah: "))
 
-              if markah > 50
-                  print("Nama pelajar:", name)
-                  print("Keputusan: Lulus")
-              else:
-                  print("Nama pelajar:", nama)
-                  print("Keputusan: Gagal")
-            </pre
+if markah > 50
+    print("Nama pelajar:", name)
+    print("Keputusan: Lulus")
+else:
+    print("Nama pelajar:", nama)
+    print("Keputusan: Gagal")</pre
                 >
                 <p class="small muted">
                   Petunjuk: Perhatikan tanda baca, nama pemboleh ubah dan syarat
@@ -979,7 +1011,9 @@
                   <option value="gt">&gt;</option>
                   <option value="lt">&lt;</option>
                 </select>
-                <button onclick="checkFixes()">Semak pembaikan</button>
+                <div class="row" style="margin-top: 13px">
+                  <button onclick="checkFixes()">Semak pembaikan</button>
+                </div>
                 <div id="fixFeedback" class="feedback"></div>
               </div>
               <div class="card">
@@ -1000,14 +1034,16 @@
                   Pilih satu set ujian.
                 </div>
               </div>
-              <button
-                onclick="
-                  complete('debug', 100);
-                  showPage('quiz');
-                "
-              >
-                Selesai & ke Kuiz Akhir →
-              </button>
+              <div class="row" style="margin-top: 15px">
+                <button
+                  onclick="
+                    complete('debug', 100);
+                    showPage('quiz');
+                  "
+                >
+                  Selesai & ke Kuiz Akhir →
+                </button>
+              </div>
             </section>
 
             <section class="page" id="quiz">
@@ -1088,15 +1124,7 @@
                 dan membaiki ralat supaya atur cara berfungsi dengan tepat.
               </div>
               <div class="row" style="gap: 10px; flex-wrap: wrap">
-                <button onclick="finishSummary()">
-                  Teruskan ke Lembaran Kerja →
-                </button>
-                <button onclick="window.print()" class="secondary">
-                  🖨️ Cetak rumusan
-                </button>
-                <button onclick="resetAll()" class="secondary">
-                  ↻ Mula semula
-                </button>
+                <button onclick="finishSummary()">Hantar Refleksi →</button>
               </div>
             </section>
             <footer>
@@ -1126,7 +1154,6 @@
         "debug",
         "quiz",
         "summary",
-        "lembaran",
       ];
       const MISSION_IDS = new Set([
         "sequence",
@@ -1635,6 +1662,9 @@
           completed.delete("learn");
         }
         updateLinearNav();
+        if (typeof refreshWorldStations === "function") {
+          refreshWorldStations();
+        }
       }
 
       function finishSummary() {
@@ -1900,15 +1930,6 @@
           z: 0,
           color: 0xeab308,
         },
-        lembaran: {
-          tag: "5. LEMBARAN KERJA",
-          npc: "Mentor Tugasan (Meja Lembaran Kerja)",
-          dialogue:
-            "Lengkapkan lembaran kerja pengukuhan sebagai langkah terakhir!",
-          x: -12,
-          z: -12,
-          color: 0x06b6d4,
-        },
       };
 
       let refreshWorldStations = () => {};
@@ -1924,8 +1945,8 @@
         renderer.shadowMap.enabled = true;
 
         const scene = new THREE.Scene();
-        scene.background = new THREE.Color(0x091020);
-        scene.fog = new THREE.FogExp2(0x091020, 0.015);
+        scene.background = new THREE.Color(0x87ceeb);
+        scene.fog = new THREE.FogExp2(0x87ceeb, 0.011);
 
         const camera = new THREE.PerspectiveCamera(
           58,
@@ -1935,33 +1956,39 @@
         );
 
         // Lighting
-        scene.add(new THREE.AmbientLight(0x94a3b8, 0.75));
-        const dirLight = new THREE.DirectionalLight(0xffffff, 1.1);
+        scene.add(new THREE.AmbientLight(0xffffff, 0.85));
+        const dirLight = new THREE.DirectionalLight(0xfffbeb, 1.15);
         dirLight.position.set(18, 32, 16);
         dirLight.castShadow = true;
         scene.add(dirLight);
 
-        // Ground & Grid
+        // Grass Ground & Subtle Grid
         const ground = new THREE.Mesh(
           new THREE.PlaneGeometry(80, 80),
-          new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.9 }),
+          new THREE.MeshStandardMaterial({ color: 0x22c55e, roughness: 0.95 }),
         );
         ground.rotation.x = -Math.PI / 2;
         ground.receiveShadow = true;
         scene.add(ground);
 
-        const grid = new THREE.GridHelper(80, 40, 0x1e293b, 0x1e293b);
+        const grid = new THREE.GridHelper(80, 40, 0x16a34a, 0x16a34a);
         grid.position.y = 0.02;
+        grid.material.opacity = 0.25;
+        grid.material.transparent = true;
         scene.add(grid);
 
-        // Obstacles (trees/pillars) for collision
+        // Obstacles (green & brown trees) for collision
         const obstacles = [];
         const treeMat = new THREE.MeshStandardMaterial({
-          color: 0x1e3a8a,
-          roughness: 0.7,
+          color: 0x16a34a,
+          roughness: 0.75,
+        });
+        const treeTopMat = new THREE.MeshStandardMaterial({
+          color: 0x4ade80,
+          roughness: 0.75,
         });
         const trunkMat = new THREE.MeshStandardMaterial({
-          color: 0x334155,
+          color: 0x8b5a2b,
           roughness: 0.9,
         });
         const treeCoords = [
@@ -1982,11 +2009,16 @@
           );
           trunk.position.y = 1.1;
           const crown = new THREE.Mesh(
-            new THREE.ConeGeometry(1.8, 3.2, 7),
+            new THREE.ConeGeometry(1.9, 2.8, 7),
             treeMat,
           );
-          crown.position.y = 3.2;
-          g.add(trunk, crown);
+          crown.position.y = 3.0;
+          const crownTop = new THREE.Mesh(
+            new THREE.ConeGeometry(1.3, 2.0, 7),
+            treeTopMat,
+          );
+          crownTop.position.y = 4.2;
+          g.add(trunk, crown, crownTop);
           g.position.set(tx, 0, tz);
           scene.add(g);
           obstacles.push({ x: tx, z: tz, r: 1.2 });
@@ -2025,7 +2057,6 @@
           debug: "04 Debugging Mission",
           quiz: "3. Kuiz Akhir",
           summary: "4. Rumusan & Ganjaran",
-          lembaran: "5. Lembaran Kerja",
         };
         const stationObjects = {};
         LINEAR_ORDER.forEach((id) => {
@@ -2081,26 +2112,57 @@
           stationObjects[id] = { group, ring, beacon, meta: m };
         });
 
-        // Player Character
+        // Student Character
         const player = new THREE.Group();
         const torso = new THREE.Mesh(
-          new THREE.BoxGeometry(0.7, 0.9, 0.4),
-          new THREE.MeshStandardMaterial({ color: 0x38bdf8 }),
+          new THREE.BoxGeometry(0.7, 0.85, 0.4),
+          new THREE.MeshStandardMaterial({ color: 0xf8fafc }),
         );
         torso.position.y = 1.15;
-        const head = new THREE.Mesh(
-          new THREE.SphereGeometry(0.3, 14, 14),
-          new THREE.MeshStandardMaterial({ color: 0xfef08a }),
+        const tie = new THREE.Mesh(
+          new THREE.BoxGeometry(0.14, 0.45, 0.06),
+          new THREE.MeshStandardMaterial({ color: 0x2563eb }),
         );
-        head.position.y = 1.9;
+        tie.position.set(0, 1.22, 0.21);
+        const backpack = new THREE.Mesh(
+          new THREE.BoxGeometry(0.52, 0.65, 0.24),
+          new THREE.MeshStandardMaterial({ color: 0xef4444 }),
+        );
+        backpack.position.set(0, 1.18, -0.3);
+        const head = new THREE.Mesh(
+          new THREE.SphereGeometry(0.28, 14, 14),
+          new THREE.MeshStandardMaterial({ color: 0xfde68a }),
+        );
+        head.position.y = 1.88;
+        const hair = new THREE.Mesh(
+          new THREE.SphereGeometry(
+            0.3,
+            14,
+            10,
+            0,
+            Math.PI * 2,
+            0,
+            Math.PI * 0.55,
+          ),
+          new THREE.MeshStandardMaterial({ color: 0x1e293b }),
+        );
+        hair.position.y = 1.91;
+        const armMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc });
+        const armL = new THREE.Mesh(
+          new THREE.BoxGeometry(0.2, 0.65, 0.2),
+          armMat,
+        );
+        armL.position.set(-0.47, 1.15, 0);
+        const armR = armL.clone();
+        armR.position.x = 0.47;
         const legL = new THREE.Mesh(
           new THREE.BoxGeometry(0.24, 0.7, 0.24),
-          new THREE.MeshStandardMaterial({ color: 0x1e293b }),
+          new THREE.MeshStandardMaterial({ color: 0x1e3a8a }),
         );
         legL.position.set(-0.18, 0.35, 0);
         const legR = legL.clone();
         legR.position.x = 0.18;
-        player.add(torso, head, legL, legR);
+        player.add(torso, tie, backpack, head, hair, armL, armR, legL, legR);
         player.position.set(0, 0, 0);
         scene.add(player);
 
@@ -2333,6 +2395,31 @@
         >
           ✕ Tutup
         </button>
+      </div>
+
+      <div class="manual-step">
+        <h4>🌐 Ruang Maya 3D (Virtual Space)</h4>
+        <p>
+          Terokai dunia kampus 3D sebagai watak murid dan lawati setiap stesen
+          pembelajaran mengikut urutan:
+        </p>
+        <ul>
+          <li>
+            <b>Komputer</b>: Gunakan kekunci <b>W A S D</b> atau
+            <b>Anak Panah</b>
+            untuk berjalan, seret tetikus untuk pusing kamera, dan tekan
+            <b>E</b> (atau butang interaksi) apabila berhampiran stesen.
+          </li>
+          <li>
+            <b>Telefon Pintar</b>: Gunakan kayu ria (joystick) di skrin untuk
+            bergerak, sentuh &amp; seret skrin untuk pusing kamera, dan tekan
+            butang interaksi untuk membuka stesen.
+          </li>
+          <li>
+            <b>Peta Mini &amp; Menu</b>: Gunakan butang <b>☰</b> untuk melihat
+            senarai bahagian atau status kunci (<b>🔒</b> / <b>✓</b>).
+          </li>
+        </ul>
       </div>
 
       <div class="manual-step">
