@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="ms">
   <head>
     <meta charset="UTF-8" />
@@ -512,7 +512,7 @@
                     <div class="icon">🔢</div>
                     <div>
                       <div class="tag">MISSION 01</div>
-                      <h3>The Sequence Mission</h3>
+                      <h3>Misi Jujukan</h3>
                       <p class="muted small">
                         Susun arahan dengan betul seperti menyediakan secawan
                         teh.
@@ -526,7 +526,7 @@
                     <div class="icon">🧠</div>
                     <div>
                       <div class="tag">MISSION 02</div>
-                      <h3>Control Master</h3>
+                      <h3>Master Struktur</h3>
                       <p class="muted small">
                         Kenali empat struktur kawalan dalam Python.
                       </p>
@@ -651,7 +651,7 @@
 
             <section class="page" id="sequence">
               <div class="eyebrow">MISSION 01 · SET INDUKSI</div>
-              <h2>🔢 The Sequence Mission</h2>
+              <h2>🔢 Misi Jujukan</h2>
               <p class="muted">
                 Komputer melaksanakan arahan mengikut susunan. Bolehkah anda
                 menyusun langkah membancuh teh dengan betul?
@@ -686,7 +686,7 @@
 
             <section class="page" id="control">
               <div class="eyebrow">MISSION 02 · LANGKAH 1 & 2</div>
-              <h2>🧠 Control Master</h2>
+              <h2>🧠 Master Struktur</h2>
               <p class="muted">
                 Terokai empat jenis struktur kawalan. Pilih kad untuk membaca
                 nota dan contoh kod.
@@ -1140,8 +1140,8 @@ else:
       const completed = new Set();
       let xp = 0;
       const labels = {
-        sequence: "The Sequence Mission",
-        control: "Control Master",
+        sequence: "Misi Jujukan",
+        control: "Master Struktur",
         challenge: "Coding Challenge",
         debug: "Debugging Mission",
         lembaran: "Lembaran Kerja",
@@ -1434,16 +1434,12 @@ else:
       }
 
       function checkTea() {
-        const currentSteps = teaOrder.map((i) => tea[i]);
-        const matches = (target) =>
-          target.length === currentSteps.length &&
-          target.every((step, i) => currentSteps[i] === step);
-        const ok = matches(tea) || matches(tea2);
+        const ok = teaOrder[0] === 0 && teaOrder[4] === 4 && teaOrder[5] === 5;
         feedback(
           "teaFeedback",
           ok
             ? "Hebat! Susunan arahan anda tepat. Anda memahami struktur jujukan. +100 XP"
-            : "Belum tepat. Seret langkah supaya bermula dengan menyediakan cawan dahulu, kemudian masukkan serbuk teh.",
+            : "Belum tepat. Pastikan langkah 1 ialah sediakan cawan, langkah 5 kacau sehingga sebati, dan langkah 6 teh sedia diminum.",
           ok ? "good" : "bad",
         );
         if (ok) complete("sequence", 100);
@@ -1810,7 +1806,7 @@ else:
           color: 0x38bdf8,
         },
         sequence: {
-          tag: "2. MISI 01 · THE SEQUENCE MISSION",
+          tag: "2. MISI 01 · MISI JUJUKAN",
           npc: "Chef Teh (Gerai Jujukan)",
           dialogue:
             "Susun langkah menyediakan secawan teh mengikut urutan jujukan yang betul!",
@@ -1819,7 +1815,7 @@ else:
           color: 0xf59e0b,
         },
         control: {
-          tag: "2. MISI 02 · CONTROL MASTER",
+          tag: "2. MISI 02 · MASTER STRUKTUR",
           npc: "Arkitek Kod (Menara Struktur)",
           dialogue:
             "Padankan empat struktur kawalan Python dengan fungsi yang tepat.",
