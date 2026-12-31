@@ -583,12 +583,12 @@
                       BAHAGIAN 1 · 3.2.1
                     </div>
                     <h3 style="margin-top: 4px" id="slideActiveTitle">
-                      Struktur Kawalan Jujukan
+                      Pengenalan
                     </h3>
                   </div>
                   <span class="badge"
                     >Bahagian dilihat:
-                    <span id="viewedSlidesCount">1</span>/4</span
+                    <span id="viewedSlidesCount">1</span>/3</span
                   >
                 </div>
 
@@ -630,7 +630,7 @@
                     onchange="toggleLearnReady()"
                   />
                   <span
-                    >Saya telah membaca slaid nota dan bersedia untuk
+                    >Saya telah melihat slaid nota dan bersedia untuk
                     tugasan.</span
                   >
                 </label>
@@ -1475,99 +1475,27 @@ else:
       const slideSections = [
         {
           tag: "BAHAGIAN 1 · 3.2.1",
-          title: "Struktur Kawalan Jujukan",
+          title: "Pengenalan",
+          videoUrl: "assets/media/video pengenalan.mp4",
           embedUrl: "",
           images: [],
-          slides: [
-            {
-              head: "BAHAGIAN 1 · SLAID 1 / 2",
-              title: "Apa itu Struktur Kawalan Jujukan?",
-              visual:
-                'harga1 = 5\nharga2 = 10\njumlah = harga1 + harga2\nprint("Jumlah:", jumlah)  # Output: 15',
-              caption:
-                "Arahan dilaksanakan satu demi satu mengikut urutan dari atas ke bawah. (Gantikan dengan slaid anda melalui embedUrl atau images).",
-            },
-            {
-              head: "BAHAGIAN 1 · SLAID 2 / 2",
-              title: "Contoh Aplikasi Harian",
-              visual:
-                "1. Sediakan cawan\n2. Masukkan serbuk teh\n3. Tuangkan air panas\n4. Kacau sehingga sebati",
-              caption:
-                "Susunan langkah yang betul memastikan output program tepat seperti yang dikehendaki.",
-            },
-          ],
+          slides: [],
         },
         {
           tag: "BAHAGIAN 2 · 3.2.1",
-          title: "Struktur Pilihan & Pilihan Bersarang",
+          title: "Struktur Kawalan",
+          videoUrl: "assets/media/video struktur kawalan.mp4",
           embedUrl: "",
           images: [],
-          slides: [
-            {
-              head: "BAHAGIAN 2 · SLAID 1 / 2",
-              title: "Struktur Pilihan (if / else)",
-              visual:
-                'markah = 75\nif markah >= 50:\n    print("Lulus")\nelse:\n    print("Gagal")',
-              caption:
-                "Digunakan untuk membuat keputusan berdasarkan syarat benar atau palsu. (Gantikan dengan slaid anda melalui embedUrl atau images).",
-            },
-            {
-              head: "BAHAGIAN 2 · SLAID 2 / 2",
-              title: "Pilihan Bersarang (Nested Selection)",
-              visual:
-                'if markah >= 50:\n    if markah >= 80:\n        print("Lulus dengan Cemerlang")\n    else:\n        print("Lulus")',
-              caption:
-                "Struktur if di dalam blok if yang lain memerlukan jarak indentasi 4 ruang.",
-            },
-          ],
+          slides: [],
         },
         {
-          tag: "BAHAGIAN 3 · 3.2.1",
-          title: "Struktur Kawalan Ulangan",
+          tag: "BAHAGIAN 3 · 3.2.2",
+          title: "Menguji dan Membaiki Ralat",
+          videoUrl: "assets/media/video menguji dan membaiki ralat.mp4",
           embedUrl: "",
           images: [],
-          slides: [
-            {
-              head: "BAHAGIAN 3 · SLAID 1 / 2",
-              title: "Gelung for (Bilangan Ulangan Diketahui)",
-              visual:
-                "for nombor in range(1, 6):\n    print(nombor)\n# Memaparkan nombor 1 hingga 5",
-              caption:
-                "Mengulang blok arahan mengikut bilangan yang ditetapkan tanpa menulis kod berulang kali. (Gantikan dengan slaid anda melalui embedUrl atau images).",
-            },
-            {
-              head: "BAHAGIAN 3 · SLAID 2 / 2",
-              title: "Gelung while (Berdasarkan Syarat)",
-              visual:
-                'kira = 1\nwhile kira <= 3:\n    print("Cubaan", kira)\n    kira += 1',
-              caption:
-                "Gelung while terus berulang selagi syarat bernilai benar (True).",
-            },
-          ],
-        },
-        {
-          tag: "BAHAGIAN 4 · 3.2.2",
-          title: "Jenis Ralat & Penyahpepijatan",
-          embedUrl: "",
-          images: [],
-          slides: [
-            {
-              head: "BAHAGIAN 4 · SLAID 1 / 2",
-              title: "Tiga Jenis Ralat Python",
-              visual:
-                '1. Ralat Sintaks    -> Tertinggal tanda ":" atau salah ejaan\n2. Ralat Masa Larian -> Pemboleh ubah tidak ditakrifkan (NameError)\n3. Ralat Logik       -> Program berjalan tetapi output salah (> vs >=)',
-              caption:
-                "Kenal pasti jenis ralat sebelum membaikinya. (Gantikan dengan slaid anda melalui embedUrl atau images).",
-            },
-            {
-              head: "BAHAGIAN 4 · SLAID 2 / 2",
-              title: "Langkah Mengesan & Menguji Semula",
-              visual:
-                "Baca ralat -> Semak baris kod -> Baiki -> Uji nilai sempadan (80, 50, 40)",
-              caption:
-                "Selepas membaiki ralat, uji semula dengan beberapa set input untuk memastikan output tepat.",
-            },
-          ],
+          slides: [],
         },
       ];
       let curSection = 0,
@@ -1600,7 +1528,11 @@ else:
         document.getElementById("slideActiveTag").textContent = sec.tag;
         document.getElementById("slideActiveTitle").textContent = sec.title;
 
-        if (sec.embedUrl) {
+        if (sec.videoUrl) {
+          stage.classList.add("has-embed");
+          stage.innerHTML = `<video controls playsinline style="width:100%;height:100%;max-height:420px;border-radius:12px;background:#000" src="${encodeURI(sec.videoUrl)}"></video>`;
+          controls.style.display = "none";
+        } else if (sec.embedUrl) {
           stage.classList.add("has-embed");
           stage.innerHTML = `<iframe src="${sec.embedUrl}" title="${sec.title}" allowfullscreen></iframe>`;
           controls.style.display = "none";
@@ -2024,6 +1956,228 @@ else:
           obstacles.push({ x: tx, z: tz, r: 1.2 });
         });
 
+        // Modern Asphalt Roads with White Dashed Lines
+        const pathMat = new THREE.MeshStandardMaterial({
+          color: 0x334155,
+          roughness: 0.85,
+        });
+        const pathNS = new THREE.Mesh(
+          new THREE.BoxGeometry(3.2, 0.04, 56),
+          pathMat,
+        );
+        pathNS.position.y = 0.02;
+        const pathEW = new THREE.Mesh(
+          new THREE.BoxGeometry(56, 0.04, 3.2),
+          pathMat,
+        );
+        pathEW.position.y = 0.02;
+        scene.add(pathNS, pathEW);
+
+        const dashMat = new THREE.MeshBasicMaterial({ color: 0xf8fafc });
+        for (let d = -26; d <= 26; d += 3) {
+          if (Math.abs(d) < 2) continue;
+          const dashNS = new THREE.Mesh(
+            new THREE.BoxGeometry(0.16, 0.05, 1.4),
+            dashMat,
+          );
+          dashNS.position.set(0, 0.03, d);
+          const dashEW = new THREE.Mesh(
+            new THREE.BoxGeometry(1.4, 0.05, 0.16),
+            dashMat,
+          );
+          dashEW.position.set(d, 0.03, 0);
+          scene.add(dashNS, dashEW);
+        }
+
+        // Modern Sustainable Buildings (Glass, Solar Panels & Rooftop Gardens)
+        const wallMat = new THREE.MeshStandardMaterial({
+          color: 0xf1f5f9,
+          roughness: 0.6,
+        });
+        const glassMat = new THREE.MeshStandardMaterial({
+          color: 0x38bdf8,
+          roughness: 0.2,
+          transparent: true,
+          opacity: 0.65,
+        });
+        const solarMat = new THREE.MeshStandardMaterial({
+          color: 0x0f172a,
+          roughness: 0.35,
+        });
+        const roofGardenMat = new THREE.MeshStandardMaterial({
+          color: 0x16a34a,
+          roughness: 0.9,
+        });
+
+        const buildings = [
+          { x: -24, z: -32, w: 10, h: 7, d: 6 },
+          { x: 24, z: -32, w: 9, h: 9, d: 6 },
+          { x: -33, z: 4, w: 6, h: 8, d: 10 },
+          { x: 33, z: -4, w: 6, h: 6.5, d: 10 },
+          { x: 22, z: 32, w: 11, h: 7.5, d: 6 },
+        ];
+        buildings.forEach((b) => {
+          const bg = new THREE.Group();
+          const body = new THREE.Mesh(
+            new THREE.BoxGeometry(b.w, b.h, b.d),
+            wallMat,
+          );
+          body.position.y = b.h / 2;
+          const glass = new THREE.Mesh(
+            new THREE.BoxGeometry(b.w + 0.08, b.h * 0.62, b.d + 0.08),
+            glassMat,
+          );
+          glass.position.y = b.h * 0.52;
+          const garden = new THREE.Mesh(
+            new THREE.BoxGeometry(b.w * 0.85, 0.25, b.d * 0.85),
+            roofGardenMat,
+          );
+          garden.position.y = b.h + 0.12;
+          const solar = new THREE.Mesh(
+            new THREE.BoxGeometry(b.w * 0.5, 0.12, b.d * 0.45),
+            solarMat,
+          );
+          solar.position.set(0, b.h + 0.55, 0);
+          solar.rotation.x = 0.25;
+          bg.add(body, glass, garden, solar);
+          bg.position.set(b.x, 0, b.z);
+          scene.add(bg);
+          obstacles.push({ x: b.x, z: b.z, r: Math.max(b.w, b.d) * 0.55 });
+        });
+
+        // KLCC-style Twin Towers & Tall Corporate Skyscrapers
+        const steelMat = new THREE.MeshStandardMaterial({
+          color: 0xcbd5e1,
+          roughness: 0.3,
+          metalness: 0.55,
+        });
+        const towerGlassMat = new THREE.MeshStandardMaterial({
+          color: 0x0ea5e9,
+          roughness: 0.15,
+          metalness: 0.35,
+          transparent: true,
+          opacity: 0.78,
+        });
+        const klccGroup = new THREE.Group();
+        [-5.5, 5.5].forEach((tx) => {
+          const base = new THREE.Mesh(
+            new THREE.CylinderGeometry(3.2, 3.6, 22, 8),
+            towerGlassMat,
+          );
+          base.position.set(tx, 11, 0);
+          const mid = new THREE.Mesh(
+            new THREE.CylinderGeometry(2.2, 3.0, 9, 8),
+            steelMat,
+          );
+          mid.position.set(tx, 26.5, 0);
+          const spire = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.12, 0.55, 7, 8),
+            steelMat,
+          );
+          spire.position.set(tx, 34.5, 0);
+          klccGroup.add(base, mid, spire);
+        });
+        const skybridge = new THREE.Mesh(
+          new THREE.BoxGeometry(11, 1.4, 2.2),
+          steelMat,
+        );
+        skybridge.position.set(0, 16, 0);
+        klccGroup.add(skybridge);
+        klccGroup.position.set(0, 0, -44);
+        scene.add(klccGroup);
+
+        const skyscrapers = [
+          { x: -38, z: -34, w: 8, h: 22, d: 8 },
+          { x: 38, z: -34, w: 8, h: 25, d: 8 },
+          { x: -42, z: 24, w: 9, h: 19, d: 9 },
+          { x: 42, z: 22, w: 8, h: 21, d: 8 },
+          { x: -20, z: 42, w: 10, h: 18, d: 7 },
+        ];
+        skyscrapers.forEach((s) => {
+          const sg = new THREE.Group();
+          const body = new THREE.Mesh(
+            new THREE.BoxGeometry(s.w, s.h, s.d),
+            towerGlassMat,
+          );
+          body.position.y = s.h / 2;
+          const frame = new THREE.Mesh(
+            new THREE.BoxGeometry(s.w + 0.25, 0.6, s.d + 0.25),
+            steelMat,
+          );
+          frame.position.y = s.h + 0.3;
+          const roofGreen = new THREE.Mesh(
+            new THREE.BoxGeometry(s.w * 0.75, 0.3, s.d * 0.75),
+            roofGardenMat,
+          );
+          roofGreen.position.y = s.h + 0.7;
+          sg.add(body, frame, roofGreen);
+          sg.position.set(s.x, 0, s.z);
+          scene.add(sg);
+        });
+
+        // Solar Street Lamps along pathways
+        const poleMat = new THREE.MeshStandardMaterial({
+          color: 0x334155,
+          roughness: 0.5,
+        });
+        const lampGlowMat = new THREE.MeshBasicMaterial({ color: 0xfef08a });
+        [
+          [-2.4, -14],
+          [2.4, 14],
+          [-14, 2.4],
+          [14, -2.4],
+        ].forEach(([lx, lz]) => {
+          const lg = new THREE.Group();
+          const pole = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.08, 0.1, 3.6, 8),
+            poleMat,
+          );
+          pole.position.y = 1.8;
+          const head = new THREE.Mesh(
+            new THREE.BoxGeometry(0.45, 0.15, 0.45),
+            lampGlowMat,
+          );
+          head.position.y = 3.6;
+          const panel = new THREE.Mesh(
+            new THREE.BoxGeometry(0.55, 0.06, 0.4),
+            solarMat,
+          );
+          panel.position.y = 3.78;
+          panel.rotation.x = 0.2;
+          lg.add(pole, head, panel);
+          lg.position.set(lx, 0, lz);
+          scene.add(lg);
+          obstacles.push({ x: lx, z: lz, r: 0.45 });
+        });
+
+        // Eco Park Benches
+        const woodMat = new THREE.MeshStandardMaterial({
+          color: 0x92400e,
+          roughness: 0.85,
+        });
+        [
+          [-5, -8],
+          [5, 8],
+        ].forEach(([bx, bz]) => {
+          const bench = new THREE.Group();
+          const seat = new THREE.Mesh(
+            new THREE.BoxGeometry(1.8, 0.12, 0.55),
+            woodMat,
+          );
+          seat.position.y = 0.45;
+          const leg1 = new THREE.Mesh(
+            new THREE.BoxGeometry(0.12, 0.45, 0.5),
+            poleMat,
+          );
+          leg1.position.set(-0.75, 0.22, 0);
+          const leg2 = leg1.clone();
+          leg2.position.x = 0.75;
+          bench.add(seat, leg1, leg2);
+          bench.position.set(bx, 0, bz);
+          scene.add(bench);
+          obstacles.push({ x: bx, z: bz, r: 0.9 });
+        });
+
         // Stations & NPCs
         function createStationLabel(text) {
           const c = document.createElement("canvas");
@@ -2076,21 +2230,132 @@ else:
           ring.position.y = 0.05;
           group.add(ring);
 
-          const kiosk = new THREE.Mesh(
-            new THREE.BoxGeometry(1.5, 2.2, 1.5),
-            new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.5 }),
+          // Modern Eco-Pedestal
+          const kiosk = new THREE.Group();
+          const pedBase = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.95, 1.1, 0.3, 16),
+            new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.4 }),
           );
-          kiosk.position.y = 1.1;
-          group.add(kiosk);
-
-          const beacon = new THREE.Mesh(
-            new THREE.OctahedronGeometry(0.55, 0),
+          pedBase.position.y = 0.15;
+          const pedCol = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.55, 0.65, 1.7, 16),
             new THREE.MeshStandardMaterial({
-              color: m.color,
-              emissive: m.color,
-              emissiveIntensity: 0.6,
+              color: 0xf8fafc,
+              roughness: 0.35,
             }),
           );
+          pedCol.position.y = 1.15;
+          const pedTop = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.85, 0.75, 0.2, 16),
+            new THREE.MeshStandardMaterial({ color: m.color, roughness: 0.3 }),
+          );
+          pedTop.position.y = 2.1;
+          kiosk.add(pedBase, pedCol, pedTop);
+          group.add(kiosk);
+
+          const beaconMat = new THREE.MeshStandardMaterial({
+            color: m.color,
+            emissive: m.color,
+            emissiveIntensity: 0.6,
+          });
+          const beacon = new THREE.Group();
+          beacon.userData.mat = beaconMat;
+
+          if (id === "learn") {
+            // Buku
+            const cover = new THREE.Mesh(
+              new THREE.BoxGeometry(0.95, 0.14, 0.7),
+              beaconMat,
+            );
+            const pages = new THREE.Mesh(
+              new THREE.BoxGeometry(0.86, 0.18, 0.62),
+              new THREE.MeshStandardMaterial({ color: 0xf8fafc }),
+            );
+            pages.position.y = 0.04;
+            beacon.add(cover, pages);
+            beacon.rotation.x = 0.3;
+          } else if (id === "sequence") {
+            // Cawan Teh
+            const cup = new THREE.Mesh(
+              new THREE.CylinderGeometry(0.42, 0.3, 0.65, 14),
+              beaconMat,
+            );
+            const handle = new THREE.Mesh(
+              new THREE.TorusGeometry(0.18, 0.05, 8, 14, Math.PI),
+              beaconMat,
+            );
+            handle.rotation.z = -Math.PI / 2;
+            handle.position.x = 0.4;
+            const saucer = new THREE.Mesh(
+              new THREE.CylinderGeometry(0.58, 0.45, 0.08, 14),
+              new THREE.MeshStandardMaterial({ color: 0xf8fafc }),
+            );
+            saucer.position.y = -0.35;
+            beacon.add(cup, handle, saucer);
+          } else if (id === "control") {
+            // Blok Carta Alir (Berlian)
+            const diamond = new THREE.Mesh(
+              new THREE.OctahedronGeometry(0.52, 0),
+              beaconMat,
+            );
+            diamond.scale.set(1.1, 0.85, 0.6);
+            beacon.add(diamond);
+          } else if (id === "challenge") {
+            // Laptop
+            const base = new THREE.Mesh(
+              new THREE.BoxGeometry(0.9, 0.08, 0.6),
+              beaconMat,
+            );
+            base.position.y = -0.2;
+            const screen = new THREE.Mesh(
+              new THREE.BoxGeometry(0.9, 0.6, 0.08),
+              beaconMat,
+            );
+            screen.position.set(0, 0.12, -0.28);
+            screen.rotation.x = -0.2;
+            beacon.add(base, screen);
+          } else if (id === "debug") {
+            // Kanta Pembesar
+            const lensRing = new THREE.Mesh(
+              new THREE.TorusGeometry(0.36, 0.08, 10, 20),
+              beaconMat,
+            );
+            lensRing.position.y = 0.18;
+            const handle = new THREE.Mesh(
+              new THREE.CylinderGeometry(0.06, 0.07, 0.55, 8),
+              new THREE.MeshStandardMaterial({ color: 0x334155 }),
+            );
+            handle.position.set(0.32, -0.22, 0);
+            handle.rotation.z = 0.65;
+            beacon.add(lensRing, handle);
+          } else if (id === "quiz") {
+            // Kiub Kuiz
+            const cube = new THREE.Mesh(
+              new THREE.BoxGeometry(0.68, 0.68, 0.68),
+              beaconMat,
+            );
+            cube.rotation.set(0.4, 0.4, 0);
+            beacon.add(cube);
+          } else {
+            // Trofi (Rumusan)
+            const cup = new THREE.Mesh(
+              new THREE.CylinderGeometry(0.45, 0.22, 0.55, 12),
+              beaconMat,
+            );
+            cup.position.y = 0.15;
+            const stem = new THREE.Mesh(
+              new THREE.CylinderGeometry(0.1, 0.15, 0.35, 10),
+              beaconMat,
+            );
+            stem.position.y = -0.25;
+            const base = new THREE.Mesh(
+              new THREE.BoxGeometry(0.55, 0.14, 0.55),
+              beaconMat,
+            );
+            base.position.y = -0.45;
+            beacon.add(cup, stem, base);
+          }
+
           beacon.position.y = 3.1;
           group.add(beacon);
 
@@ -2242,13 +2507,12 @@ else:
             if (!done && unlocked && !nextTarget) nextTarget = id;
             const color = done ? 0x22c55e : unlocked ? st.meta.color : 0x475569;
             st.ring.material.color.setHex(color);
-            st.beacon.material.color.setHex(color);
-            st.beacon.material.emissive.setHex(color);
-            st.beacon.material.emissiveIntensity = done
-              ? 0.4
-              : unlocked
-                ? 0.85
-                : 0.1;
+            const bMat = st.beacon.material || st.beacon.userData.mat;
+            if (bMat) {
+              bMat.color.setHex(color);
+              bMat.emissive.setHex(color);
+              bMat.emissiveIntensity = done ? 0.4 : unlocked ? 0.85 : 0.1;
+            }
           });
           const objEl = document.getElementById("hudObjectiveText");
           if (objEl) {
