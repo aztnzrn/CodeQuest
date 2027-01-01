@@ -204,6 +204,15 @@
         <button
           type="button"
           class="btn secondary"
+          id="bgmToggle"
+          onclick="toggleGlobalBGM()"
+          style="padding: 6px 11px; font-size: 0.82rem"
+        >
+          🔊 Muzik
+        </button>
+        <button
+          type="button"
+          class="btn secondary"
           onclick="document.getElementById('manualDialog').showModal()"
           style="padding: 6px 11px; font-size: 0.82rem"
         >
@@ -1606,5 +1615,6 @@
       </div>
     </dialog>
     <script src="assets/js/pixel-bot.js"></script>
+    <script src="assets/js/bgm.js"></script>
   </body>
 </html>

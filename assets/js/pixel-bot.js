@@ -100,99 +100,81 @@
       border-radius: 12px;
       padding: 8px 12px;
       font-size: 0.8rem;
-      max-width: 220px;
+      max-width: 100px;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), 0 0 14px rgba(94, 231, 245, 0.25);
       pointer-events: auto;
       transition: transform 0.2s ease, opacity 0.2s ease;
     }
     #spheraBot {
-      width: 62px;
-      height: 62px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 32% 28%, #fde047, #f59e0b 65%, #b45309);
-      border: 3px solid #fef08a;
-      box-shadow: 0 10px 26px rgba(245, 158, 11, 0.45), 0 0 18px rgba(94, 231, 245, 0.4);
+      width: 96px;
+      height: 96px;
       position: relative;
       cursor: pointer;
       pointer-events: auto;
-      animation: spheraFloat 2.6s ease-in-out infinite;
       display: flex;
       align-items: center;
       justify-content: center;
     }
-    #spheraBot::before, #spheraBot::after {
-      content: "";
-      position: absolute;
-      width: 10px;
-      height: 18px;
-      background: #38bdf8;
-      border: 2px solid #e0f2fe;
-      border-radius: 6px;
-      top: 50%;
-      transform: translateY(-50%);
+    #spheraBot img {
+      width: 96px;
+      height: 96px;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 0 12px rgba(94, 231, 245, 0.7)) drop-shadow(0 10px 16px rgba(245, 158, 11, 0.45));
+      transition: filter 0.25s ease, transform 0.25s ease;
+      animation: zyroFloat 2.4s ease-in-out infinite;
     }
-    #spheraBot::before { left: -9px; }
-    #spheraBot::after { right: -9px; }
-    .sphera-visor {
-      width: 42px;
-      height: 22px;
-      background: #0f172a;
-      border: 2px solid #5ee7f5;
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
+    #spheraBot:hover img {
+      filter: drop-shadow(0 0 18px rgba(94, 231, 245, 0.95)) drop-shadow(0 12px 22px rgba(245, 158, 11, 0.65));
+      transform: scale(1.08);
     }
-    .sphera-eye {
-      width: 7px;
-      height: 9px;
-      background: #5ee7f5;
-      border-radius: 3px;
-      box-shadow: 0 0 6px #5ee7f5;
-      animation: spheraBlink 3.6s infinite;
-    }
-    @keyframes spheraFloat {
+    @keyframes zyroFloat {
       0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-8px); }
-    }
-    @keyframes spheraBlink {
-      0%, 92%, 100% { transform: scaleY(1); }
-      96% { transform: scaleY(0.15); }
+      50% { transform: translateY(-7px); }
     }
   `;
   document.head.appendChild(style);
 
   const tips = [
-    "Hai! Saya SferaBot ⚡ Jom teroka CodeQuest!",
-    "Klik saya untuk tip pengaturcaraan!",
+    "Hai! Saya ZyroBot ⚡ Jom teroka CodeQuest!",
     "Ingat: Jujukan → Pilihan → Ulangan!",
     "Jangan lupa semak ralat sintaks & logik!",
     "Selesaikan misi satu demi satu untuk kumpul XP ⭐",
   ];
   let tipIdx = 0;
 
+  const zyroFrames = [
+    "assets/image/ZyroBot - a.png",
+    "assets/image/ZyroBot - b.png",
+    "assets/image/ZyroBot - c.png",
+  ];
+  let zyroIdx = 0;
+
   const wrap = document.createElement("div");
   wrap.id = "spheraBotWrap";
   wrap.innerHTML = `
     <div id="spheraBubble">${tips[0]}</div>
-    <div id="spheraBot" title="Klik SferaBot" role="button" tabindex="0">
-      <div class="sphera-visor">
-        <span class="sphera-eye"></span>
-        <span class="sphera-eye"></span>
-      </div>
+    <div id="spheraBot" role="button" tabindex="0">
+      <img id="zyroBotImg" src="${zyroFrames[0]}" alt="ZyroBot" />
     </div>
   `;
   document.body.appendChild(wrap);
 
-  const bot = document.getElementById("spheraBot");
+  const botEl = document.getElementById("spheraBot");
+  const botImg = document.getElementById("zyroBotImg");
   const bubble = document.getElementById("spheraBubble");
+
+  setInterval(() => {
+    zyroIdx = (zyroIdx + 1) % zyroFrames.length;
+    botImg.src = zyroFrames[zyroIdx];
+  }, 800);
+
   function nextTip() {
     tipIdx = (tipIdx + 1) % tips.length;
     bubble.textContent = tips[tipIdx];
   }
-  bot.addEventListener("click", nextTip);
-  bot.addEventListener("keydown", (e) => {
+  setInterval(nextTip, 5000);
+  botEl.addEventListener("keydown", (e) => {
     if (e.key === "Enter" || e.key === " ") nextTip();
   });
 })();
