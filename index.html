@@ -16,7 +16,6 @@
     </header>
 
     <main class="landing-main">
-      <!-- BAHAGIAN PROFIL GURU: Tukar nama, sekolah, bio, dan gambar mengikut maklumat anda -->
       <section class="hero profile-hero">
         <div class="profile-avatar" aria-label="Foto Profil Cikgu Aizat">
           <img src="assets/image/aizatprofil.png" alt="Foto Cikgu Aizat" />
@@ -28,12 +27,12 @@
           </h1>
           <p style="text-align: justify">
             Selamat datang ke portal pembelajaran interaktif
-            <strong>CodeQuest</strong>! Saya merupakan pelajar
-            <strong
-              >Ijazah Sarjana Muda Pendidikan Teknologi Maklumat (AT20)</strong
-            >. Mari terokai asas pengaturcaraan Python melalui slaid nota dan
-            misi pengembaraan yang menyeronokkan.
+            <strong>CodeQuest</strong>! Mari terokai asas pengaturcaraan Python
+            melalui slaid nota dan misi pengembaraan yang menyeronokkan.
           </p>
+          <div class="eyebrow">
+            ASK Tingkatan 2 | Topik 3.2: Struktur Kod Arahan
+          </div>
           <div class="chips">
             <span class="chip"
               ><a
@@ -54,13 +53,86 @@
               ></span
             >
           </div>
-          <div class="row">
+          <div
+            class="row"
+            style="
+              gap: 14px;
+              flex-wrap: wrap;
+              align-items: stretch;
+              margin-top: 14px;
+            "
+          >
             <button
+              type="button"
+              class="btn btn-start"
+              onclick="window.location.href = 'dashboard.html'"
+              style="
+                display: flex;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+                padding: 12px;
+                flex: 1 1 240px;
+                text-align: left;
+              "
+            >
+              <img
+                src="assets/image/dashboard.png"
+                alt="Paparan 2D"
+                style="
+                  width: 100%;
+                  height: 130px;
+                  object-fit: cover;
+                  border-radius: 8px;
+                "
+              />
+              <span
+                style="
+                  display: flex;
+                  width: 100%;
+                  justify-content: space-between;
+                  align-items: center;
+                "
+              >
+                <span>Paparan 2D</span>
+                <span class="btn-arrow" aria-hidden="true">→</span>
+              </span>
+            </button>
+            <button
+              type="button"
               class="btn btn-start"
               onclick="window.location.href = 'dashboard2.html'"
+              style="
+                display: flex;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+                padding: 12px;
+                flex: 1 1 240px;
+                text-align: left;
+              "
             >
-              Mulakan Topik 3.2: Struktur Kod Arahan
-              <span class="btn-arrow" aria-hidden="true">→</span>
+              <img
+                src="assets/image/dashboard2.png"
+                alt="Alam Virtual 3D"
+                style="
+                  width: 100%;
+                  height: 130px;
+                  object-fit: cover;
+                  border-radius: 8px;
+                "
+              />
+              <span
+                style="
+                  display: flex;
+                  width: 100%;
+                  justify-content: space-between;
+                  align-items: center;
+                "
+              >
+                <span>Alam Virtual 3D</span>
+                <span class="btn-arrow" aria-hidden="true">→</span>
+              </span>
             </button>
           </div>
         </div>
@@ -84,7 +156,7 @@
               <span>Fakulti: </span><b>FAKULTI KOMPUTERAN DAN META-TEKNOLOGI</b>
             </div>
             <div class="profile-row">
-              <span>Emel: </span><b>aztnzrn@gmail.com</b>
+              <span>Emel: </span><b>d20241111022@siswa.upsi.edu.my</b>
             </div>
           </div>
         </div>
