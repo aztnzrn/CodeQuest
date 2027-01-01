@@ -2511,8 +2511,8 @@ else:
           if (document.pointerLockElement === canvas || isDragging) {
             camYaw -= e.movementX * 0.004;
             camPitch = Math.max(
-              0.15,
-              Math.min(1.05, camPitch + e.movementY * 0.003),
+              -0.2,
+              Math.min(1.15, camPitch + e.movementY * 0.003),
             );
           }
         });
