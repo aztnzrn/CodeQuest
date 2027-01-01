@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="ms">
   <head>
     <meta charset="UTF-8" />
@@ -364,6 +364,15 @@
         <div class="brand">⚡ CODE<span>QUEST</span></div>
       </div>
       <div class="stats">
+        <button
+          type="button"
+          class="btn secondary"
+          id="bgmToggle"
+          onclick="toggleBGM()"
+          style="padding: 6px 11px; font-size: 0.82rem"
+        >
+          🔊 Muzik
+        </button>
         <button
           type="button"
           class="btn secondary"
@@ -2630,6 +2639,90 @@ else:
         }
         animate();
       })();
+      // 8-bit Chiptune Background Music (Mario-style Web Audio API)
+      let bgmCtx = null;
+      let bgmTimer = null;
+      let bgmPlaying = false;
+      let bgmMuted = false;
+      let bgmStep = 0;
+
+      const BGM_MELODY = [
+        659, 659, 0, 659, 0, 523, 659, 0,
+        784, 0, 0, 0, 392, 0, 0, 0,
+        523, 0, 0, 392, 0, 0, 330, 0,
+        0, 440, 0, 494, 0, 466, 440, 0,
+        392, 659, 784, 880, 0, 698, 784, 0,
+        659, 0, 523, 587, 494, 0, 0, 0,
+      ];
+      const BGM_BASS = [
+        196, 0, 262, 0, 196, 0, 262, 0,
+        196, 0, 247, 0, 196, 0, 147, 0,
+        131, 0, 196, 0, 165, 0, 196, 0,
+        175, 0, 196, 0, 175, 0, 165, 0,
+        196, 0, 262, 0, 220, 0, 247, 0,
+        196, 0, 131, 0, 147, 0, 196, 0,
+      ];
+
+      function playChiptuneNote(freq, type, dur, vol) {
+        if (!bgmCtx || !freq) return;
+        const osc = bgmCtx.createOscillator();
+        const gain = bgmCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, bgmCtx.currentTime);
+        gain.gain.setValueAtTime(vol, bgmCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, bgmCtx.currentTime + dur);
+        osc.connect(gain);
+        gain.connect(bgmCtx.destination);
+        osc.start();
+        osc.stop(bgmCtx.currentTime + dur);
+      }
+
+      function startBGM() {
+        if (bgmPlaying || bgmMuted) return;
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        if (!bgmCtx) bgmCtx = new AudioCtx();
+        if (bgmCtx.state === "suspended") bgmCtx.resume();
+        bgmPlaying = true;
+        bgmTimer = setInterval(() => {
+          if (bgmMuted) return;
+          const idx = bgmStep % BGM_MELODY.length;
+          playChiptuneNote(BGM_MELODY[idx], "square", 0.13, 0.035);
+          playChiptuneNote(BGM_BASS[idx], "triangle", 0.15, 0.045);
+          bgmStep++;
+        }, 160);
+      }
+
+      function stopBGM() {
+        bgmPlaying = false;
+        if (bgmTimer) {
+          clearInterval(bgmTimer);
+          bgmTimer = null;
+        }
+      }
+
+      function toggleBGM() {
+        bgmMuted = !bgmMuted;
+        const btn = document.getElementById("bgmToggle");
+        if (bgmMuted) {
+          stopBGM();
+          if (btn) btn.textContent = "🔇 Senyap";
+        } else {
+          if (btn) btn.textContent = "🔊 Muzik";
+          startBGM();
+        }
+      }
+
+      // Auto-start BGM on first user interaction
+      ["click", "keydown", "touchstart"].forEach((evt) => {
+        window.addEventListener(
+          evt,
+          () => {
+            if (!bgmMuted && !bgmPlaying) startBGM();
+          },
+          { once: true },
+        );
+      });
     </script>
     <dialog
       id="manualDialog"
